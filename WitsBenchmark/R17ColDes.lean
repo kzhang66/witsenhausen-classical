@@ -1,0 +1,1350 @@
+/- Lean 4.36. Condensed Section 6 proofs. AI-assisted. -/
+module
+import WitsBenchmark.V14Names
+public import WitsBenchmark.R17ColOk
+
+public import WitsBenchmark.R17ColFuse
+
+
+
+
+
+
+/- Source module: R17ColRow -/
+@[expose] public section
+
+/-! E.17, force columns: the whole fast test of a block passes only if the plain test `pieceF` passes. -/
+noncomputable section
+namespace Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rc
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+set_option exponentiation.threshold 400
+
+/-! ### The plain test succeeds when the slots are in the range -/
+theorem packF_of {s₁ s₂ s₃ s₄ s₅ s₆ s₇ s₈ s₉ s₁₀ s₁₁ s₁₂ s₁₃ : ℕ} {k : ℕ → Bool}
+    (h : InRange (slotsOf s₁ s₂ s₃ s₄ s₅ s₆ s₇ s₈ s₉ s₁₀ s₁₁ s₁₂ s₁₃)) :
+    packF s₁ s₂ s₃ s₄ s₅ s₆ s₇ s₈ s₉ s₁₀ s₁₁ s₁₂ s₁₃ k = k (pkf 288 14 (slotsOf s₁ s₂ s₃ s₄ s₅ s₆ s₇ s₈ s₉ s₁₀ s₁₁ s₁₂ s₁₃)) := by
+  have l : ∀ {x y : ℕ}, x ≤ y → Nat.ble x y = true := fun h => Nat.ble_eq_true_of_le h
+  have c1 : 1 ≤ s₁ ∧ s₁ ≤ TOP := h 1 (by norm_num)
+  have c2 : 1 ≤ s₂ ∧ s₂ ≤ TOP := h 2 (by norm_num)
+  have c3 : 1 ≤ s₃ ∧ s₃ ≤ TOP := h 3 (by norm_num)
+  have c4 : 1 ≤ s₄ ∧ s₄ ≤ TOP := h 4 (by norm_num)
+  have c5 : 1 ≤ s₅ ∧ s₅ ≤ TOP := h 0 (by norm_num)
+  have c6 : 1 ≤ s₆ ∧ s₆ ≤ TOP := h 6 (by norm_num)
+  have c7 : 1 ≤ s₇ ∧ s₇ ≤ TOP := h 7 (by norm_num)
+  have c8 : 1 ≤ s₈ ∧ s₈ ≤ TOP := h 8 (by norm_num)
+  have c9 : 1 ≤ s₉ ∧ s₉ ≤ TOP := h 9 (by norm_num)
+  have c10 : 1 ≤ s₁₀ ∧ s₁₀ ≤ TOP := h 10 (by norm_num)
+  have c11 : 1 ≤ s₁₁ ∧ s₁₁ ≤ TOP := h 11 (by norm_num)
+  have c12 : 1 ≤ s₁₂ ∧ s₁₂ ≤ TOP := h 12 (by norm_num)
+  have c13 : 1 ≤ s₁₃ ∧ s₁₃ ≤ TOP := h 13 (by norm_num)
+  refine Eq.trans ?_ (congrArg k pack_eq)
+  unfold packF
+  simp only [seqN_eq]
+  rw [l c1.1,l c1.2,l c2.1,l c2.2,l c3.1,l c3.2,l c4.1,l c4.2,l c5.1,l c5.2,l c6.1,l c6.2,l c7.1,l c7.2,l c8.1,l c8.2,
+    l c9.1,l c9.2,l c10.1,l c10.2,l c11.1,l c11.2,l c12.1,l c12.2,l c13.1,l c13.2]
+  rfl
+theorem partF_of {R : ℕ} {G Z S : ℤ} {a b : ℕ → ℕ} {x : Bool} {k : ℕ → Bool} (h : InRange (slotP R G Z S a b x)) :
+    partF (midN a b) (rhoN a b) (eP R S x) (Pz G Z S).natAbs (dPz R G Z S) (Pm R G Z S) (Pz G Z S)
+      (Lz G Z S (bl x) 0) (Lz G Z S (bl x) 1) (Lz G Z S (bl x) 2) (Lz G Z S (bl x) 3)
+      (Rz G Z S (br x) 0) (Rz G Z S (br x) 1) (Rz G Z S (br x) 2) (Rz G Z S (br x) 3)
+      (VL G Z S (bl x)) (dL R G Z S a b (bl x)) (VR G Z S (br x)) (dR R G Z S a b (br x)) k =
+    k (pkf 288 14 (slotP R G Z S a b x)) := by
+  unfold partF
+  simp only [seqN_eq,liftF_eq,zm_eq,u0_eq]
+  exact packF_of h
+theorem cellF_of {R : ℕ} {G Z S : ℤ} {a b : ℕ → ℕ} {k : ℕ → ℕ → Bool} (h₁ : InRange (slotP R G Z S a b true))
+    (h₀ : InRange (slotP R G Z S a b false)) :
+    cellF R G Z S (a 0) (a 1) (a 2) (a 3) (b 0) (b 1) (b 2) (b 3) k =
+      k (pkf 288 14 (slotP R G Z S a b true)) (pkf 288 14 (slotP R G Z S a b false)) := by
+  unfold cellF
+  rw [chainZ,chainS,absF_eq,absF_eq,radF_eq,polyF_eq]
+  simp only [seqN_eq]
+  rw [kapF_eq]
+  simp only [seqZ_eq,zm_eq,za_eq,Nat.add_eq,Nat.mul_eq,u0_eq,mx_eq,Int.ofNat_eq_coe,Nat.cast_ofNat]
+  rw [sideL_eq R G Z S a b _ (epsL_zero R G Z S a) (epsL_one R G Z S a)]
+  rw [sideR_eq R G Z S a b _ (epsR_zero R G Z S b) (epsR_one R G Z S b)]
+  exact (partF_of (x:=true) h₁).trans (partF_of (x:=false) h₀)
+theorem rowF_of {R : ℕ} {G : ℤ} : ∀ (n : ℕ) (Z : ℤ) (l : Cells) (k : Cells → Bool),
+    (∀ i < n, ∀ x, InRange (slotZS R G (Z+(i:ℕ)) x)) → rowF R G n Z l k = k (cellsOf R G n Z l)
+  | 0,_,_,_,_ => rfl
+  | n+1,Z,l,k,h => by
+    have h0 := h 0 (by omega)
+    rw [Nat.cast_zero,add_zero] at h0
+    rw [rowF_step]
+    refine (cellF_of (a:=capF Z.natAbs) (b:=capF (((ordS G Z).natAbs+R)/20+1)) (h0 true) (h0 false)).trans ?_
+    refine (rowF_of n (Z+1) _ k fun i hi x => ?_).trans rfl
+    have := h (i+1) (by omega) x
+    rwa [show Z+((i+1:ℕ):ℤ) = Z+1+(i:ℤ) by push_cast;ring] at this
+
+/-! ### The fast row -/
+theorem w1_ok {R G zp zn : ℕ} {Z : ℤ} {κ : ℕ → ℕ → ℕ → ℕ → Bool} (hZ : Z = (zp:ℤ)-zn) (z0 : zp = 0 ∨ zn = 0)
+    (h : w1 R G zp zn (fun p q ok K₁ K₀ => Bool.rec (motive := fun _ => Bool) false (κ p q K₁ K₀)
+      (Nat.ble ok 1393796574908163946345982392040522594123776)) = true) :
+    (∀ x, InRange (slotZS R G Z x)) ∧ κ (gau (20*Z.natAbs)) (gau (ordS G Z).natAbs)
+      (pkf 288 14 (slotZS R G Z true)) (pkf 288 14 (slotZS R G Z false)) = true := by
+  obtain ⟨sp,hsp⟩ : ∃ sp, sp = Nat.sub (Nat.add G (Nat.mul 20 zn)) (Nat.mul 20 zp) := ⟨_,rfl⟩
+  obtain ⟨sn,hsn⟩ : ∃ sn, sn = Nat.sub (Nat.mul 20 zp) (Nat.add G (Nat.mul 20 zn)) := ⟨_,rfl⟩
+  have e₁ : sp = (G+20*zn)-20*zp := hsp
+  have e₂ : sn = 20*zp-(G+20*zn) := hsn
+  have hS : ordS G Z = (sp:ℤ)-sn := by unfold ordS;omega
+  have s0 : sp = 0 ∨ sn = 0 := by omega
+  have az : Nat.add zp zn = Z.natAbs := by change zp+zn = _;omega
+  have as : Nat.add sp sn = (ordS G Z).natAbs := by rw [hS];change sp+sn = _;omega
+  unfold w1 at h
+  rw [←hsp,←hsn] at h
+  unfold w2 at h
+  rw [az,as] at h
+  obtain ⟨h₁,h₀,h⟩ := fast_ok (κ:=κ (gau (20*Z.natAbs)) (gau (ordS G Z).natAbs)) hZ hS z0 s0 h
+  exact ⟨fun x => by cases x;exact h₀;exact h₁,h⟩
+theorem rowN_ok {R G Tp Tn : ℕ} (h0 : Tp = 0 ∨ Tn = 0) : ∀ (n : ℕ) (l : Cells) (k : Cells → Bool), rowN R G Tp Tn n l k = true →
+    (∀ i < n, ∀ x, InRange (slotZS R G ((Tp:ℤ)-Tn-n+(i:ℕ)) x)) ∧ k (cellsOf R G n ((Tp:ℤ)-Tn-n) l) = true
+  | 0,_,_,h => ⟨fun i hi => absurd hi (Nat.not_lt_zero _),h⟩
+  | n+1,l,k,h => by
+    have h : w1 R G (Nat.sub Tp (Nat.succ (Nat.add Tn n))) (Nat.sub (Nat.succ (Nat.add Tn n)) Tp) (fun p q ok K₁ K₀ =>
+      Bool.rec (motive := fun _ => Bool) false (rowN R G Tp Tn n (Cells.cons p q K₁ K₀ l) k)
+        (Nat.ble ok 1393796574908163946345982392040522594123776)) = true := h
+    have hZ : (Tp:ℤ)-Tn-((n+1:ℕ):ℤ) = ((Nat.sub Tp (Nat.succ (Nat.add Tn n)):ℕ):ℤ)-((Nat.sub (Nat.succ (Nat.add Tn n)) Tp:ℕ):ℤ) := by
+      change _ = ((Tp-(Tn+n+1):ℕ):ℤ)-(((Tn+n+1)-Tp:ℕ):ℤ);omega
+    obtain ⟨r,h⟩ := w1_ok (κ:=fun p q K₁ K₀ => rowN R G Tp Tn n (Cells.cons p q K₁ K₀ l) k) hZ
+      (by change Tp-(Tn+n+1) = 0 ∨ (Tn+n+1)-Tp = 0;omega) h
+    obtain ⟨r',h⟩ := rowN_ok h0 n _ k h
+    have e : (Tp:ℤ)-Tn-((n+1:ℕ):ℤ)+1 = (Tp:ℤ)-Tn-n := by push_cast;ring
+    refine ⟨fun i hi x => ?_,?_⟩
+    · cases i with
+      | zero => rw [Nat.cast_zero,add_zero];exact r x
+      | succ i =>
+        have := r' i (by omega) x
+        rwa [←e,show (Tp:ℤ)-Tn-((n+1:ℕ):ℤ)+1+(i:ℤ) = (Tp:ℤ)-Tn-((n+1:ℕ):ℤ)+((i+1:ℕ):ℤ) by push_cast;ring] at this
+    rw [cellsOf,e]
+    exact h
+
+/-! ### The fold and the block -/
+theorem foldN_eq (e : ℕ) : ∀ l : Cells, foldN e l = tot e l
+  | .nil => rfl
+  | .cons p q K₁ K₀ t => by
+    have h : foldN e (.cons p q K₁ K₀ t) = foldN e t+(K₁*w₁N (aN e p) q+K₀*w₀N (aN e p) q) := rfl
+    rw [h,foldN_eq e t,tot,Nat.add_comm]
+theorem nodesN_eq (l : Cells) (n₀ V : ℕ) : ∀ k, nodesN l n₀ V k = nodesF l n₀ V k
+  | 0 => rfl
+  | k+1 => by
+    have h : ∀ (r : Bool), cond (seqN (nodE (Nat.add n₀ k)) fun N => seqN (Nat.land N M160) fun e =>
+      seqN (Nat.mul 2097152000 (Nat.land (Nat.shiftRight N 160) M64)) fun u₁ =>
+      seqN (Nat.mul 2097152000 (Nat.land (Nat.shiftRight N 224) M64)) fun u₂ =>
+      seqN (Nat.shiftLeft (Nat.mul (Nat.add (Nat.shiftRight (Nat.mul e 18) 128) 7702) T70) 112) fun T =>
+      seqN (Nat.land (Nat.shiftRight V (Nat.mul 336 k)) M336) fun v =>
+      finF T u₁ u₂ v (foldN e l)) r false = cond (seqN (nodE (Nat.add n₀ k)) fun N => seqN (Nat.land N M160) fun e =>
+      seqN (Nat.mul 2097152000 (Nat.land (Nat.shiftRight N 160) M64)) fun u₁ =>
+      seqN (Nat.mul 2097152000 (Nat.land (Nat.shiftRight N 224) M64)) fun u₂ =>
+      seqN (Nat.shiftLeft (Nat.mul (Nat.add (Nat.shiftRight (Nat.mul e 18) 128) 7702) T70) 112) fun T =>
+      seqN (Nat.land (Nat.shiftRight V (Nat.mul 336 k)) M336) fun v =>
+      foldF e l 0 (finF T u₁ u₂ v)) r false := fun r => by
+        simp only [seqN_eq,foldF_eq,foldN_eq,Nat.zero_add]
+    exact (h (nodesN l n₀ V k)).trans (by rw [nodesN_eq l n₀ V k];rfl)
+
+/-- The fast test implies the old one, with the same data. -/
+theorem pieceN_ok {R G : ℕ} {lo : ℤ} {m n₀ V k : ℕ} (h : pieceN R G lo m n₀ V k = true) : pieceF R G lo m n₀ V k = true := by
+  unfold pieceN at h
+  obtain ⟨hr,h⟩ := cond_true h
+  unfold pieceF
+  rw [hr]
+  have h0 : Int.toNat (za lo (Int.ofNat m)) = 0 ∨ Int.toNat (Int.neg (za lo (Int.ofNat m))) = 0 := by
+    change _ ∨ Int.toNat (-(za lo (Int.ofNat m))) = 0;omega
+  obtain ⟨r,h⟩ := rowN_ok h0 m _ _ h
+  have e : ((Int.toNat (za lo (Int.ofNat m)):ℕ):ℤ)-((Int.toNat (Int.neg (za lo (Int.ofNat m))):ℕ):ℤ)-(m:ℤ) = lo := by
+    change ((Int.toNat (za lo (Int.ofNat m)):ℕ):ℤ)-((Int.toNat (-(za lo (Int.ofNat m))):ℕ):ℤ)-(m:ℤ) = lo
+    rw [za_eq,Int.ofNat_eq_coe]
+    omega
+  rw [e] at r h
+  rw [nodesN_eq] at h
+  exact (rowF_of m lo .nil _ r).trans h
+end Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rc
+end
+end
+
+/- Source module: R17ColWide -/
+@[expose] public section
+
+/-! E.17, force columns: one test for each gap. Claims that are weaker than those of a proved test follow from it. -/
+open MeasureTheory ProbabilityTheory Set
+noncomputable section
+namespace Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rc
+set_option autoImplicit false
+
+/-- Field `j` of 48 bits, with bias. -/
+def fd48 (v j : ℕ) : ℕ := Nat.land (Nat.shiftRight v (Nat.mul 48 j)) 281474976710655
+/-- `a ≤ b` for the fields `j`, else `false`. -/
+def fle (a b j : ℕ) (r : Bool) : Bool := Bool.rec (motive := fun _ => Bool) false r (Nat.ble (fd48 a j) (fd48 b j))
+/-- The seven claims `v` are weaker than `w`. -/
+def weak (v w : ℕ) (r : Bool) : Bool :=
+  fle v w 0 (fle w v 1 (fle v w 2 (fle w v 3 (fle v w 4 (fle w v 5 (fle w v 6 r))))))
+/-- The claims `V` of the nodes `d..d+k-1` are weaker than the claims `W`. -/
+def widen (V W d k : ℕ) : Bool :=
+  Nat.rec (motive := fun _ => Bool) true (fun i r => weak (colV V i) (colV W (Nat.add d i)) r) k
+
+theorem fle_ok {a b j : ℕ} {r : Bool} (h : fle a b j r = true) : claim a j ≤ claim b j ∧ r = true := by
+  unfold fle at h
+  rcases h₁ : Nat.ble (fd48 a j) (fd48 b j) with _|_ <;> rw [h₁] at h
+  · exact absurd h Bool.false_ne_true
+  refine ⟨?_,h⟩
+  have h₂ := Nat.le_of_ble_eq_true h₁
+  unfold claim
+  rw [zd_sub,zd_sub]
+  exact sub_le_sub_right (Int.ofNat_le.mpr h₂) _
+
+theorem weak_ok {v w : ℕ} {r : Bool} (h : weak v w r = true) :
+    (claim v 0 ≤ claim w 0 ∧ claim w 1 ≤ claim v 1 ∧ claim v 2 ≤ claim w 2 ∧ claim w 3 ≤ claim v 3 ∧
+      claim v 4 ≤ claim w 4 ∧ claim w 5 ≤ claim v 5 ∧ claim w 6 ≤ claim v 6) ∧ r = true := by
+  unfold weak at h
+  obtain ⟨h₀,h⟩ := fle_ok h
+  obtain ⟨h₁,h⟩ := fle_ok h
+  obtain ⟨h₂,h⟩ := fle_ok h
+  obtain ⟨h₃,h⟩ := fle_ok h
+  obtain ⟨h₄,h⟩ := fle_ok h
+  obtain ⟨h₅,h⟩ := fle_ok h
+  obtain ⟨h₆,h⟩ := fle_ok h
+  exact ⟨⟨h₀,h₁,h₂,h₃,h₄,h₅,h₆⟩,h⟩
+
+theorem widen_ok {V W d : ℕ} : ∀ {k : ℕ}, widen V W d k = true → ∀ i < k, weak (colV V i) (colV W (d+i)) true = true
+  | 0,_,i,hi => absurd hi (Nat.not_lt_zero _)
+  | k+1,h,i,hi => by
+    have h' : weak (colV V k) (colV W (d+k)) (widen V W d k) = true := h
+    obtain ⟨-,r⟩ := weak_ok h'
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h₃|rfl
+    · exact widen_ok r i h₃
+    rw [r] at h'
+    exact h'
+
+theorem holds_mono {ρ ξ : Measure ℝ} {g t : ℝ} {v w : ℕ} (h : weak v w true = true)
+    (c : (⟨claim w 0,claim w 1,claim w 2,claim w 3,claim w 4,claim w 5,claim w 6⟩ : IC).re.holds ρ ξ g t) :
+    (⟨claim v 0,claim v 1,claim v 2,claim v 3,claim v 4,claim v 5,claim v 6⟩ : IC).re.holds ρ ξ g t := by
+  obtain ⟨⟨h₀,h₁,h₂,h₃,h₄,h₅,h₆⟩,-⟩ := weak_ok h
+  obtain ⟨⟨a₁,a₂⟩,⟨a₃,a₄⟩,⟨a₅,a₆⟩,a₇⟩ := c
+  exact ⟨⟨(rd_mono h₀).trans a₁,a₂.trans (rd_mono h₁)⟩,⟨(rd_mono h₂).trans a₃,a₄.trans (rd_mono h₃)⟩,
+    ⟨(rd_mono h₄).trans a₅,a₆.trans (rd_mono h₅)⟩,a₇.trans (rd_mono h₆)⟩
+
+/-- One fast test proves its block. -/
+theorem BOK.fast {R G : ℕ} {lo : ℤ} {a b n₀ V k : ℕ} (h : pieceJ R G lo a b n₀ V k = true) : BOK R G n₀ V k :=
+  pieceF_ok (pieceN_ok (pieceJ_ok h))
+
+/-- The wider claims follow from the test with the tightest ones. -/
+theorem BOK.wide {R G N W K n V k : ℕ} (h : BOK R G N W K) (d : ℕ) (e : Nat.beq n (Nat.add N d) = true)
+    (l : Nat.ble (Nat.add d k) K = true) (t : widen V W d k = true) : BOK R G n V k := by
+  obtain rfl : n = N+d := Nat.eq_of_beq_eq_true e
+  have l : d+k ≤ K := Nat.le_of_ble_eq_true l
+  intro i hi ρ ξ _ _ hρ hξ g hg
+  have a := h (d+i) (by omega) ρ ξ hρ hξ g hg
+  rw [←Nat.add_assoc] at a
+  exact holds_mono (widen_ok t i hi) a
+end Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rc
+end
+end
+
+/- Source module: R17ColItp -/
+@[expose] public section
+
+/-! E.17, force columns: rational interpolation of the weights in the node, by algebra only. -/
+noncomputable section
+namespace Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rq
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+
+def hP (x ρ : ℕ → ℝ) (t : ℝ) : ℕ → ℝ
+  | 0 => 1
+  | m+1 => hP x ρ t m*((t-x m)/(t+ρ m))
+def gP (x ρ : ℕ → ℝ) (r : ℝ) : ℕ → ℝ
+  | 0 => 1
+  | m+1 => gP x ρ r m*((r-ρ m)/(r+x m))
+def cP (x ρ : ℕ → ℝ) (l : ℕ) : ℕ → ℝ
+  | 0 => 0
+  | m+1 => if l < m then cP x ρ l m*((x l+ρ m)/(x l-x m)) else (x m+ρ m)/(x m*hP x ρ (x m) m)
+
+variable {x ρ : ℕ → ℝ}
+theorem hP_ne (hx : ∀ i, 0 < x i) (hρ : ∀ i, 0 < ρ i) {t : ℝ} (ht : 0 < t) :
+    ∀ m, (∀ i < m, t ≠ x i) → hP x ρ t m ≠ 0
+  | 0,_ => one_ne_zero
+  | m+1,h => by
+    have h₁ := hP_ne hx hρ ht m fun i hi => h i (by omega)
+    have h₂ : t-x m ≠ 0 := sub_ne_zero.mpr (h m (by omega))
+    have h₃ : t+ρ m ≠ 0 := (add_pos ht (hρ m)).ne'
+    exact mul_ne_zero h₁ (div_ne_zero h₂ h₃)
+
+def lamP (x ρ : ℕ → ℝ) (M : ℕ) (t : ℝ) (l : ℕ) : ℝ := t*hP x ρ t M*cP x ρ l M/(t-x l)
+
+theorem interp (hx : ∀ i, 0 < x i) (hρ : ∀ i, 0 < ρ i) {r : ℝ} (hr : 0 < r) :
+    ∀ M, (∀ i < M, ∀ j < i, x i ≠ x j) → ∀ t, 0 < t → (∀ i < M, t ≠ x i) →
+      t/(t+r) = ∑ l ∈ Finset.range M, lamP x ρ M t l*(x l/(x l+r))+gP x ρ r M*hP x ρ t M*(t/(t+r))
+  | 0,_,t,_,_ => by simp [hP,gP]
+  | M+1,hj,t,ht,hne => by
+    have ih := interp hx hρ hr M fun i hi => hj i (by omega)
+    have it := ih t ht fun i hi => hne i (by omega)
+    have iy := ih (x M) (hx M) fun i hi => hj M (by omega) i hi
+    have ny := hP_ne hx hρ (hx M) M fun i hi => hj M (by omega) i hi
+    have y0 := hx M
+    have q0 := hρ M
+    have ty : t-x M ≠ 0 := sub_ne_zero.mpr (hne M (by omega))
+    rw [Finset.sum_range_succ]
+    have e : ∀ l ∈ Finset.range M, lamP x ρ (M+1) t l*(x l/(x l+r)) =
+        lamP x ρ M t l*(x l/(x l+r))-t*(x M+ρ M)*hP x ρ t M/((t+ρ M)*(x M*hP x ρ (x M) M))*(lamP x ρ M (x M) l*(x l/(x l+r))) := by
+      intro l hl
+      have hl := Finset.mem_range.mp hl
+      have a₁ : t-x l ≠ 0 := sub_ne_zero.mpr (hne l (by omega))
+      have a₂ : x M-x l ≠ 0 := sub_ne_zero.mpr (hj M (by omega) l hl)
+      have a₃ : x l-x M ≠ 0 := sub_ne_zero.mpr (hj M (by omega) l hl).symm
+      have a₄ : t+ρ M ≠ 0 := (add_pos ht q0).ne'
+      have key : (t-x M)/(t+ρ M)*((x l+ρ M)/(x l-x M))/(t-x l) =
+          1/(t-x l)-(x M+ρ M)/((t+ρ M)*(x M-x l)) := by
+        rw [eq_sub_iff_add_eq,div_mul_div_comm,div_div,div_add_div _ _ (by positivity) (by positivity),div_eq_div_iff (by positivity) a₁]
+        ring
+      unfold lamP
+      rw [hP,cP,if_pos hl]
+      calc _ = t*hP x ρ t M*cP x ρ l M*((t-x M)/(t+ρ M)*((x l+ρ M)/(x l-x M))/(t-x l))*(x l/(x l+r)) := by ring
+        _ = _ := by
+          rw [key]
+          have := y0.ne'
+          generalize x l/(x l+r) = U
+          generalize cP x ρ l M = c
+          generalize hP x ρ t M = h
+          generalize hP x ρ (x M) M = k at *
+          field_simp
+    rw [Finset.sum_congr rfl e,Finset.sum_sub_distrib,←Finset.mul_sum]
+    set St := ∑ l ∈ Finset.range M, lamP x ρ M t l*(x l/(x l+r))
+    set Sy := ∑ l ∈ Finset.range M, lamP x ρ M (x M) l*(x l/(x l+r))
+    have eS : St = t/(t+r)-gP x ρ r M*hP x ρ t M*(t/(t+r)) := by linarith only [it]
+    have eY : Sy = x M/(x M+r)-gP x ρ r M*hP x ρ (x M) M*(x M/(x M+r)) := by linarith only [iy]
+    rw [eS,eY]
+    unfold lamP
+    rw [hP,gP,cP,if_neg (lt_irrefl M)]
+    have b₁ : t+r ≠ 0 := (add_pos ht hr).ne'
+    have b₂ : x M+r ≠ 0 := (add_pos y0 hr).ne'
+    have b₃ : t+ρ M ≠ 0 := (add_pos ht q0).ne'
+    have b₄ : r+x M ≠ 0 := (add_pos hr y0).ne'
+    have b₅ := y0.ne'
+    generalize hP x ρ t M = h
+    generalize hP x ρ (x M) M = k at *
+    generalize gP x ρ r M = g
+    generalize x M = y at *
+    generalize ρ M = q at *
+    rw [add_comm r y] at *
+    field_simp
+    ring
+
+/-- The first and the second weight, both from the values `x/(x+r)`. -/
+theorem interp_two (hx : ∀ i, 0 < x i) (hρ : ∀ i, 0 < ρ i) {r : ℝ} (hr : 0 < r) {M : ℕ}
+    (hj : ∀ i < M, ∀ j < i, x i ≠ x j) {t : ℝ} (ht : 0 < t) (hne : ∀ i < M, t ≠ x i) {S : ℝ}
+    (hS : S = ∑ l ∈ Finset.range M, lamP x ρ M t l*(x l/(t-x l))) :
+    t/(t+r)*(r/(t+r)) = ∑ l ∈ Finset.range M, (S*lamP x ρ M t l-lamP x ρ M t l*(x l/(t-x l)))*(x l/(x l+r))+
+      gP x ρ r M*hP x ρ t M*(t/(t+r)*(r/(t+r))+S*(t/(t+r))) := by
+  have h := interp hx hρ hr M hj t ht hne
+  have b : t+r ≠ 0 := (add_pos ht hr).ne'
+  have e : ∀ l ∈ Finset.range M, lamP x ρ M t l*(x l/(x l+r))*(r/(t+r)) =
+      lamP x ρ M t l*(x l/(t-x l))*(t/(t+r))-lamP x ρ M t l*(x l/(t-x l))*(x l/(x l+r)) := by
+    intro l hl
+    have a₁ : t-x l ≠ 0 := sub_ne_zero.mpr (hne l (Finset.mem_range.mp hl))
+    have a₂ : x l+r ≠ 0 := (add_pos (hx l) hr).ne'
+    generalize lamP x ρ M t l = c
+    field_simp
+    ring
+  have h' := congrArg (·*(r/(t+r))) h
+  simp only [add_mul,Finset.sum_mul] at h'
+  rw [Finset.sum_congr rfl e,Finset.sum_sub_distrib,←Finset.sum_mul,←hS] at h'
+  simp only [sub_mul,Finset.sum_sub_distrib,mul_assoc S,←Finset.mul_sum]
+  linear_combination h'+S*h
+end Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rq
+end
+end
+
+/- Source module: R17ColTail -/
+@[expose] public section
+
+/-! E.17, force columns: ordinates left out, with sizes read from a table instead of the crude bound at 14. -/
+open MeasureTheory ProbabilityTheory Set
+noncomputable section
+namespace Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rq
+open Parameters Reference Remote Trace Gain MatrixProof Adjacent Transfer Central Local TableBound
+open PacketEstimate Saving.Near Adjacent.OneSided Geo.OuterTrial.FineGate V13.Discrete
+open Real (exp)
+set_option maxHeartbeats 1000000
+set_option autoImplicit false
+set_option maxRecDepth 20000
+
+/-- Bounds `2^-24` of the first three moment coefficients for `|x| ≤ i/50`, 64 bits each. -/
+def SzT : ℕ := (Nat.add (Nat.add (Nat.add (Nat.add 0x114262e0000000004fe741b0000000001fffb4900000000010db9f10000000004d16a7c0000000001ee089700000000010777b60000000004a5f8c70000000001dc86910000000001015f1700000000047c14800000000001cb72460000000000fb6fad000000000453b3730000000001bac8ce0000000000f5a91100000000042ccbb20000000001aa874b0000000000f00ae0000000000407539300000000019aaae50000000000ea94b40000000003e341af00000000018b30d10000000000e545fc0000000003c08b4300000000017c16490000000000e01e4400000000039f26cf00000000016d58930000000000db1d2f00000000037f0bc200000000015ef4fb0000000000d6425f0000000003603305000000000150e8d80000000000d18d9600000000034295b000000000014331850000000000ccfe9a0000000003262bde000000000135cc6c0000000000c8950e00000000030aede8000000000128b6fa0000000000c450920000000002f0d45e00000000011beea60000000000c030cb0000000002d7d81100000000010f70ee0000000000bc355c0000000002bff20a0000000001033b5a0000000000b85dec0000000002a91b8d0000000000f74b780000000000b4aa1e0000000002934e140000000000eb9ee00000000000b1199d00000000027e83550000000000e0332f0000000000adac0c00000000026ab53a0000000000d5060d0000000000aa6117000000000257dde60000000000ca15250000000000a73865000000000245f7ae0000000000bf5e2e0000000000a431a0000000000234fd1f0000000000b4dee40000000000a14c73000000000224e8f80000000000aa950a00000000009e888a000000000215b62b0000000000a07e6e00000000009be5910000000002075fdf00000000009698df00000000009963350000000001f9e16a00000000008ce23800000000009701220000000001ed3651000000000083585a000000000094bf090000000001e15a4f000000000079f92d0000000000929c970000000001d64949000000000070c29d000000000090997f0000000001cbff54000000000067b2a200000000008eb56f0000000001c278b300000000005ec73600000000008cf0180000000001b9b1d8000000000055fe5c00000000008b492e0000000001b1a75e00000000004d55bb000000000089c0630000000001aa562d000000000044cc33000000000088556f (Nat.shiftLeft 0x6705b7500000000028545840000000011c8e7f8000000000643b052000000000277826a00000000113890b500000000061803ac000000000269fb3e0000000010ac41950000000005ed50eb00000000025caf6f000000001023e2950000000005c3938500000000024f9e6f000000000f9f5c2800000000059ac6fb000000000242c7af000000000f1e9735000000000572e6dd0000000002362aa4000000000ea17d1800000000054beec6000000000229c6c1000000000e27f79d000000000525da6100000000021d9b7d000000000db1f102000000000500a562000000000211a84d000000000d3f53f30000000004dc4b8b000000000205ecab000000000cd00b890000000004b8c8ac0000000001fa6810000000000c640348000000000496189f0000000001ef19f9000000000bfb2720000000000474374b0000000001e401de000000000b95636800000000045320a40000000001d91f3d000000000b32a4e1000000000432cf9a0000000001ce7197000000000ad2d8b0000000000413402a0000000001c3f868000000000a75ec5f0000000003f46e750000000001b9b333000000000a1bcdda0000000003d657050000000001afa1780000000009c46b730000000003b8f6640000000001a5c2ba00000000096fb3d900000000039c482300000000019c167c00000000091d961b00000000038048940000000001929c460000000008ce01a6000000000364f410000000000189539a000000000880e64400000000034a47a20000000001803c01000000000836341a000000000330402900000000017755040000000007eddba8000000000316da1200000000016e9e2c0000000007a7cdc70000000002fe11d600000000016618d2000000000763fba60000000002e5e3f800000000015dc2bb00000000072256cb0000000002ce4d050000000001559b570000000006e2d1140000000002b7499800000000014da2340000000006a565fa0000000002a0d652000000000145d6e200000000066a014300000000028aefe200000000013e38f100000000063092bd00000000027592fe000000000136c7f10000000005f90d91000000000260bc6900000000012f83740000000005c3653900000000024c68ee0000000001286b0e00000000058f8d7b00000000023895630000000001217e5300000000055d7a6a0000000002253ea700000000011abcd600000000052d206600000000021261a3 7168)) (Nat.shiftLeft (Nat.add 0x3741d03a00000000105b918200000000053b9be10000000035beadfa000000000ffb4bfb0000000005238c19000000003444bac4000000000f9cd68000000000050bcfed0000000032d3c7d8000000000f402a640000000004f466a000000000316ba735000000000ee5410d0000000004dd4f7400000000300c2b9b000000000e8c15870000000004c689b1000000002eb52885000000000e34a2fa0000000004b0149c000000002d667227000000000ddee2ac000000000499ef7f000000002c1fff5b000000000d8acdf500000000048419a3000000002ae1a6da000000000d385e4000000000046e92530000000029ab188b000000000ce78d0b00000000045958db00000000287c2ba2000000000c9853ea0000000004446c8a000000002754b7fe000000000c4aac8000000000042fccae0000000026349627000000000bfe908700000000041b789800000000251b9f4c000000000bb3f9c50000000004076f52000000002409ad42000000000b6ae21a0000000003f3af9f0000000022fe9a7f000000000b2343700000000003e038df0000000021fa421c000000000add17ca0000000003cd0a730000000020fc7fd1000000000a9859370000000003ba23f20000000020052ff2000000000a5501d90000000003a7850b000000001f142f70000000000a130be40000000003952c99000000001e295bd30000000009d2719a0000000003831a00000000001d44933c0000000009932d520000000003714caa000000001c65b462000000000955397200000000035fc3fc000000001b8c9e8e000000000918906b00000000034e7f61000000001ab92f9b0000000008dd2cc700000000033d7e400000000019eb43f80000000008a3091800000000032cc007000000001922bcec00000000086a200500000000031c442000000000185f7d7c0000000008326c4200000000030c09f90000000017a16aec0000000007fbe8930000000002fc113d0000000016e863cb0000000007c68fcc0000000002ec59c10000000016344b870000000007925cce0000000002dce2e8000000001585061300000000075f4a8a0000000002cdac140000000014da77e600000000072d56a90000000002beb4af00000000143485f80000000006fc828e0000000002affc1e00000000139315c20000000006ccbfd90000000002a181ca0000000012f6114b00000000069e09bc000000000293451d00000000125d5fd8 (Nat.shiftLeft 0x9e42f2b000000009006208b00000000245453100000000009bd0bc9000000008c933f6200000000239aa5c00000000009965cf10000000089327d7a0000000022e40a5d00000000097021d50000000085e3873c000000002230764c00000000094a59a70000000082a60f9b00000000217fdf120000000009250396000000007f79e1f80000000020d23a5c0000000009001ed2000000007c5e9ead0000000020277df20000000008dbade1000000007953f71e000000001f7f9fc50000000008b7af89000000007659a257000000001edadd1d000000000894229200000000736f5861000000001e38f09300000000087105cd000000007094d23e000000001d99bfbd00000000084e5810000000006dc9c9e7000000001cfd415900000000082c1836000000006b0dfa47000000001c636c3d00000000080a45240000000068611f39000000001bcc37550000000007e8ddbe0000000065c2f585000000001b3799a50000000007c7e0f30000000063333adf000000001aa58a480000000007a74db40000000060b1ade1000000001a16006e00000000078722f6000000005e3e0e0e000000001988f35f0000000007675fb5000000005bd81bc60000000018fe5a7800000000074802ef00000000597f98500000000018762d2d0000000007290ba80000000057344f020000000017f0630800000000070a78e30000000054f60bf900000000176cf3a80000000006ec49ad0000000052c490eb0000000016ebd6c20000000006ce7d1300000000509fa08800000000166d04210000000006b11225000000004e86fe740000000015f073a300000000069407f7000000004c7a6f460000000015761b210000000006775da2000000004a79b8830000000014fdefc000000000065b123e000000004884a09a000000001487e9ec00000000063f24e900000000469aeee3000000001414022a00000000062394c20000000044bc6b980000000013a2351e00000000060860ec0000000042e8dfd7000000001332774b0000000005ed888b00000000412015960000000012c4c13e0000000005d30ac6000000003f61d7ab0000000012590bc00000000005b8eb21000000003dadf1bf0000000011ef4fb200000000059f2e09000000003c0430530000000011878602000000000585c854000000003a6460b7000000001121a7b100000000056cb93d0000000038ce510c0000000010bdadd00000000005540002 7168)) 14336)) (Nat.shiftLeft (Nat.add (Nat.add 0x4a7f65e90000000010e9ae02000000014f2227fb00000000493042ac0000000010af2f0c0000000147f7644f0000000047e5db4b0000000010754ca80000000140eeea7a0000000046a024f400000000103c059e000000013a08250f00000000455f14be00000000100358b500000001334281d00000000044229fa6000000000fcb44b9000000012c9d717f0000000042eaba96000000000f93c87400000001261867c20000000041b75a67000000000f5ce2b5000000011fb2dafe00000000408873e1000000000f26924d00000001196c443a000000003f5dfbc0000000000ef0d60c0000000113441f05000000003e37e6b2000000000ebbacc6000000010d39e95d000000003d16295f000000000e87155200000001074d2395000000003bf8b863000000000e530e8600000001017d5042000000003adf8856000000000e1f973c00000000fbc9f4220000000039ca8dcd000000000decac8b00000000f63296110000000038b9bd56000000000dba462100000000f0b6bef20000000037ad0b83000000000d88639400000000eb55f9a00000000036a46ce4000000000d57047400000000e60fd2e200000000359fd634000000000d262aba00000000e0e3d95800000000349f3c2a000000000cf5d7a900000000dbd19d710000000033a2930a000000000cc6060500000000d6d8b15f0000000032a9cf72000000000c96b54a00000000d1f8a90e0000000031b4f5f3000000000c67e4ed00000000cd3128be0000000030c3fe31000000000c39945d00000000c883eb3f000000002fd6da1f000000000c0bc30500000000c3ee2f95000000002eed7bfa000000000bde704a00000000bf6f9304000000002e07d645000000000bb19b8a00000000bb07b41e000000002d25dbc5000000000b85442100000000b6b632bf000000002c477f7c000000000b59696800000000b27ab00d000000002b6cb4ab000000000b2e0aae00000000ae54ce6f000000002a956ec6000000000b03274500000000aa44318d0000000029c1a17d000000000ad8be7600000000a6487e4f0000000028f140b1000000000aaecf8a00000000a2615ad40000000028244077000000000a8559c5000000009e8e6e7300000000275a950f000000000a5c5c68000000009acf61b700000000269432ed000000000a33d6b4000000009723de5b0000000025d10eab000000000a0bc7e100000000938b8f460000000025111d11 (Nat.shiftLeft 0x2d661c932000000008abbc3a9000000001bd80a9100000002c88d2acd00000000887cb232000000001b780a5a00000002baf2c1090000000086469450000000001b1969f700000002ad91be400000000084192e8e000000001abc21fb00000002a069571c0000000081f44973000000001a602b2f000000029378c293000000007fd7b122000000001a057e900000000286bf39df000000007dc335000000000019ac1550000000027a3bf878000000007bb6a76b000000001953e8d3000000026dec3b320000000079b1dd6d0000000018fcf2ac0000000261cf4d4b0000000077b4ae810000000018a72c9d0000000255e4acb30000000075bef45a0000000018529096000000024a2d5d7a0000000073d08aac0000000017ff212e000000023ea70faa0000000071e94f000000000017ad00fd000000023351374900000000700ea4ed00000000175c21d600000002282b47a2000000006e3b2da100000000170c76be000000021d34b362000000006c6e09180000000016bdf3c700000002126cecbd000000006aa725c80000000016708e040000000207d365820000000068e6724a0000000016243b6500000001fd678f3a00000000672bdd600000000015d8f2a800000001f328db4600000000657755ee00000000158eab4500000001e916baf20000000063c8caff0000000015455d5a00000001df309f8d0000000062202bc30000000014fd01a100000001d575fa8400000000607d678d0000000014b5915a00000001cbe63d71000000005ee06dd600000000146f064700000001c280da34000000005d492e3b0000000014295a9a00000001b9454306000000005bb7987b0000000013e488ec00000001b032ea84000000005a2b9c7b0000000013a08c3700000001a74943cb0000000058a52a4200000000135d5fc7000000019e87c27f00000000572430bc00000000131aff3b0000000195eddade0000000055a85d0b0000000012d96676000000018d7b01d2000000005431a5af000000001298919a00000001852eacf50000000052c000f50000000012587d09000000017d0855a70000000051538a73000000001219255700000001750770fd000000004fec1dcf0000000011da874c000000016d2b75be000000004e89a14700000000119ce2b1000000016573dcdd000000004d2c0aaf0000000011608696000000015de02039000000004bd34fb8000000001124cac600000001566fbaa6 7168)) (Nat.shiftLeft (Nat.add 0x2f9dfdc700000005b57a8dfb00000000ffcb9501000000002ee9006c000000059a11e43400000000fb80d1cb000000002e376b58000000057f306a7800000000f74aceaa000000002d89286e0000000564d2ed6700000000f329070a000000002cde222b000000054af652bf00000000ef1afa4f000000002c3643ac000000053197987b00000000eb202bc2000000002b91789d0000000518b3d40700000000e738226c000000002aefad3d000000050048317000000000e36268f7000000002a50ce5900000004e851f2a300000000df9e8d990000000029b4c94300000004d0ce6eae00000000dbec21f200000000291b8bd900000004b9be233600000000d84abaf1000000002885047700000004a326f24e00000000d4b9f0c10000000027f121f7000000048d040ee200000000d1395ea400000000275fd3b2000000047751126f00000000cdc8a2e90000000026d10975000000046209f24100000000ca675ec6000000002644b386000000044d2af5e100000000c71536480000000025bac2960000000438b0ae9700000000c3d1d03d00000000253327cb000000042497efce00000000c09cd61c0000000024add4b30000000410ddc85500000000bd75f3ef00000000242abb4600000003fd7f7c5700000000ba5cd8400000000023a9cde000000003ea7a7fff00000000b751340600000000232aff4000000003d7cc72aa00000000b452ba8f0000000022ae428900000003c5731aa300000000b161216d0000000022338b3700000003b36c615000000000ae7c20650000000021bacd2200000003a1b64fca00000000aba3715f000000002143fc7d00000003904f0bd100000000a8d6d0510000000020cf0dce000000037f34d51500000000a615fb3100000000205bf5ef000000036e6602c100000000a360b1e3000000001feaaa0d000000035de1015400000000a0b6b629000000001f7b1fa5000000034da450ab000000009e19124c000000001f0d4c7b000000033dd54877000000009b8784fc000000001ea126a4000000032e51f53000000000990194c0000000001e36a47d000000031f0eb87d000000009686d235000000001dcdbca400000003100ab3f8000000009416d70b000000001d6666020000000301450bae0000000091b1451f000000001d0097c000000002f2bce61f000000008f55c5ae000000001c9c494700000002e4716c31000000008d040893000000001c397240 (Nat.shiftLeft 0x1fb10973c00000000574ae4a80000000bc076076300000001f159ae8f0000000055be18200000000b83a6834c00000001e7dd23a700000000543a54400000000b4844840000000001de9953b60000000052bf5c580000000b0e4587e400000001d58ca82800000000514cf54d0000000ad59f632500000001ccb59658000000004fe2e58f0000000a9e483d0400000001c4129f2e000000004e80f5110000000a68368d3300000001bba24ed5000000004d26ed3e0000000a3361194b00000001b3633c66000000004bd498f200000009ffbef25000000001ab54099b000000004a89c46e00000009cd47725000000001a373627f0000000049463d4f000000099bf23a08000000019bbffd2b000000004809d28a000000096bb72ea900000001943899720000000046d4545f000000093c8e77a5000000018cdc00a30000000045a59453000000090e707c8e0000000185a9054200000000447d652400000008e155e307000000017e9e82c000000000435b9ac900000008b5378cc70000000177bb5d430000000042400a62000000088a0e95a50000000170fe815b00000000412a8a36000000085fd451bb000000016a66e3ce00000000401af1a70000000836824b910000000163f38155000000003f111931000000080e12425a000000015da35e65000000003e0cda5e00000007e67e283d00000001577586f5000000003d0e0fc000000007bfc020ae0000000151690e45000000003c1494eb0000000799d27ed1000000014b7d0ea8000000003b2046700000000774afc3e90000000145b0a953000000003a3101d30000000750529dd90000000140030624000000003946a588000000072cb5e5aa000000013a73537400000000386110eb0000000709d49e22000000013500c5e5000000003780243e00000006e7a9f262000000012faa98350000000036a3c09a00000006c6313494000000012a700b0e0000000035cbc7f400000006a565dc9c00000001255064d70000000034f81d1400000006854386de00000001204af18d000000003428a3880000000665c5f303000000011b5f029a00000000335d3fac0000000646e902d200000001168beea2000000003295d69a0000000628a8b9060000000111d111690000000031d24e2a000000060b01383c000000010d2dcba00000000031128cec00000005edeec1e00000000108a182c70000000030567a2500000005d16db52200000001042ba103 7168)) 14336)) 28672)) (Nat.shiftLeft (Nat.add (Nat.add (Nat.add 0x1b2f569b150000000453016a4b00000000b4a5d4280000001a8b78175b000000043a0e76f100000000b0daaf9900000019ec1f7c5c0000000421c428cb00000000ad2776360000001951298c20000000040a1dbec100000000a98b8b5e00000018ba741d0d00000003f316995200000000a60656490000001827de11da00000003dcaa39b800000000a29741ef00000017994751b000000003c6d4410e000000009f3dbcf6000000170e90c08b00000003b1906f77000000009bf9399a00000016879c37c7000000039cdaa3550000000098c92d9500000016044c7eee0000000388aed8770000000095ad121200000015848544a800000003750927590000000092a4638f00000015082b17f10000000361e5c461000000008faea1d1000000148f23616c000000034f40ff20000000008ccb4fcd0000001419545cf2000000033d1741a00000000089f9f39400000013a6a51348000000032b650fac00000000873a16450000001336fd5404000000031a27062300000000848b43f400000012ca45afa2000000030959da520000000081ed0ba100000012606771b900000002f8fa5943000000007f5eff1b00000011f94c9b6100000002e9056728000000007ce0b2fc0000001194dfddc500000002d977feb2000000007a71be8d00000011330c94cd00000002ca4f3081000000007811bbbe00000010d3bec20000000002bb8822810000000075c047110000001076e3077e00000002ad200f6700000000737cff8e000000101c66a329000000029f14461400000000714786ae0000000fc43769e20000000291622913000000006f1f80540000000f6e43c2fd0000000284072e0e000000006d0492b70000000f1a7aa3c1000000027700dd46000000006af6665d0000000ec8cb8b18000000026a4cd11b0000000068f4a5fe0000000e79267d5b000000025de8b5850000000066fefe890000000e2b7c00340000000251d2479f0000000065151f070000000ddfbd16ae000000024607552d000000006336b8950000000d95db3d54000000023a85bc270000000061637e5b0000000d4dc8666e000000022f4b6a4c000000005f9b25750000000d0776f66a0000000224565cac000000005ddd64f20000000cc2d9c0440000000219a49f43000000005c29f5c00000000c7fe40224000000020f344c8c000000005a8092a20000000c3e8962010000000205038d1b0000000058e0f82b0000000bfebdea6c (Nat.shiftLeft 0x1a8f095b60000004626e176400000000aa1c645da000000019f146de5000000444608f5d10000000a5d3449da000000019576e230000000427347ce830000000a1a7f8b68000000018c166af600000040ae324e6600000009d99b11280000000182f189a80000003ef65fdfca000000099a7a381e000000017a06c89c0000003d4b6af38d000000095d10b186000000017154bad70000003bacf0ebe700000009215280d00000000168d9fbd90000003a1a9207d000000008e733f9910000000160952f790000003893f14ede00000008aea9bd9000000001588501a80000003718b47db90000000877a8bad80000000150a8264d00000035a883f2f800000008422629d60000000148fd591700000034430a9c9a000000080e178b850000000141835d4d00000032e7f5e5e100000007db72a79f000000013a38fda90000003196f5a5b200000007aa2d8adf00000001331d0c27000000304fbc0d6a000000077a3e854b000000012c2e61e60000002f11fd981c000000074b9c288500000001256bdef20000002ddd70fa4a000000071e3d462e000000011ed46a2b0000002cb1cf120300000006f218ee46000000011866f1140000002b8ed2d77300000006c7266da500000001122267b20000002a74394dcd000000069d5d4c72000000010c05c8650000002961c174aa0000000674b54ca500000001061013c600000028572c39c0000000064d266898000000010040508100000027543c6afc0000000626a8d19500000000fa958b330000002658b6a8f7000000060134ee8000000000f50ed64b00000025646159d400000005dcc35a6e00000000efab49e10000002477049c5d00000005b94ce35f00000000ea6a03a000000023906a3b930000000596ca88f200000000e54a269e00000022b05da2810000000575357b1c00000000e04adb3f00000021d6abd06900000005548718f900000000db6b4f180000002103234d3a0000000534b8ef9000000000d6aab4cf0000002035941e630000000515c4b8ac00000000d20843fd0000001f6dcfbbe300000004f7a459b700000000cd8339170000001eaba905ad00000004da51e29a00000000c91ad54b0000001deef4395500000004bdc78cad00000000c4ce5e670000001d3786e7fb00000004a1ffb9a000000000c09d1ec00000001c8537ec8b0000000486f4f27200000000bc8665140000001bd7df6231000000046ca1e67600000000b8898473 7168)) (Nat.shiftLeft (Nat.add 0x1ccf9f410f000000040797a3ec000000c6dfe99de60000001c0da1db8b00000003eee31bac000000c138fefdb90000001b50d17e4900000003d6c77d49000000bbbc4411ed0000001a990be18900000003bf4138b3000000b66884b02200000019e62f952600000003a84cd1f9000000b13c9511b600000019381bfb930000000391e6e0e0000000ac37519c94000000188eb144f5000000037c0c1074000000a7579ead3e00000017e9d06a5d0000000366b91ea8000000a29c68624000000017495b291b0000000351eadbec0000009e04a268d600000016ad33fe29000000033d9e2acc000000998f47cae000000016153e21b40000000329cfff8e000000953b5abe0500000015815d82b700000003167d5fd50000009107e4740f00000014f176c2bd0000000303a3623f0000008cf3f4ec7200000014656f31a500000002f13f2e0e00000088fea2c6ea00000013dd2cc99800000002df4dfacd00000085270b17480000001358962afc00000002cdcd0ff6000000816c513a4400000012d792989400000002bcb9c4a00000007dcd9eab70000000125a09f3aa00000002ac117f270000007a4a22dc2600000011dfe4b84e000000029bd1b4da00000076e1130b7d00000011690bf9af000000028bf7e9ab0000007391aa1f4300000010f5695e8c000000027c81afe1000000705b287de30000001084e71db0000000026d6ca7c80000006d3cd3e94600000010176ffa88000000025eb67f600000006a35f75a970000000facef41cf00000002505cf21f0000006745e2defb0000000f4550c64100000002425dc89a000000646beb75160000000ee080dd760000000234b6d84500000061a76aeb820000000e7e6c5cb6000000022766032d0000005ef7bfc0090000000e1f0095f6000000021a6937ae0000005c5c4cffbf0000000dc22b54d6000000020dbe703500000059d47a27df0000000d67dadbb9000000020163b2f9000000575fb307790000000d0ffde0ea00000001f55711bf00000054fd67a1d50000000cba838bd400000001e996a99600000052ad0c11a80000000c675b724b00000001de20a29c000000506e186ced0000000c167595dc00000001d2f32fbf0000004e4008a9870000000bc7c2613b00000001c80c8e840000004c225c82860000000b7b32a5b400000001bd6b06c80000004a14975e230000000b30b798ae00000001b30cea8b000000481640345c0000000ae842d142 (Nat.shiftLeft 0x2568d41dcbc0000004d47848c5d00000009de641a1c0000024579647ab40000004b4163287100000009a24d45ec00000234e09d09d60000004948947be300000009679ce24d00000224bf9620ae000000475cc47bc3000000092e4af3940000021513105003000000457da1145200000008f64fa94200000205d7e1998a00000043aada1de100000008bfa35d29000001f70af4e9ce00000041e42151e3000000088a3e9291000001e8a949952900000040292a403f000000085619f564000001daaff2d7d10000003e79aa44d600000008232e595c000001cd1c1758d50000003cd5587d4800000007f174b934000001bfeaf0b00b0000003b3bedbeea00000007c0e635e2000001b319caeec800000039ad248cf800000007917c15d3000001a6a6042b730000003828b90efa00000007632fc4210000019a8d0c0fb800000036ae69075c0000000735facfdf0000018ecc636975000000353df3ca360000000709d6eb5a00000183619bbe3e00000033d71a345300000006debdeb60000001784a56e16200000032799ea25900000006b4a9c6950000016d84468c71000000312544e82a000000068b9494ba000001630d2bfa370000002fd9d248730000000663788e0600000158e2d7840a0000002e970d6c68000000063c500a7f0000014f032841700000002d5cbe5bac000000061615814b000001456c0baa110000002c2aae746800000005f0c388190000013c1b7d39d30000002b00a8638f00000005cc54d27b000001330f86172f00000029de781d4500000005a8c4314c0000012a463cbb9c00000028c3ead57400000005860c921300000121bdc49e0e00000027b0cef890000000056428fe7400000119744ddf8000000026a4f424780000000543149b96000001116814f97800000025a02b21830000000522caa9940000010997626e7300000024a245dbb600000005034682f300000102008a7c4600000023ab175c1b00000004e4839c15000000faa1ecd04500000022ba73c24000000004c67d82ad000000f379f43d4800000021d0303dd700000004a92fdd3e000000ec8716736c00000020ec23087d000000048c966a98000000e5c7d3b994000000200e235fa10000000470ad0156000000df3ab6a8990000001f36097e8c00000004556f8f61000000d8de53e81a0000001e63ae988e000000043ada1976000000d2b149ecf30000001d96ecd3460000000420e8baa7000000ccb240b93d 7168)) 14336)) (Nat.shiftLeft (Nat.add (Nat.add 0x185b157d62000006bd5c4e5e34000000cbcb67ef5c00000017ca969b380000068d5bf8ea8e000000c698b144f7000000173d5398c10000065ea6ed7e84000000c186caa90c00000016b33ac9010000063134a1363c000000bc94ee5680000000162c3adae700000604fcbed683000000b7c25af5f000000015a842d78b000005d9f7258c50000000b30e53858a000000152742206c000005b01be7b367000000ae781f416300000014a9286dbc000005876349a3f1000000a9ff098c47000000142de5ccad0000055fc5c086e3000000a5a261d8ff00000013b56a9dca000005393bf1311e000000a1617b941a000000133fa7935e00000513beaf050b0000009d3bae0e1600000012cc8dafd4000004ef46fadaa7000000993054660f000000125c0e442f000004cbce01edc6000000953ecd74cf00000011ee1aee7c000004a94d1cd28500000091667bb8570000001182a5985500000487bdce6fa70000008da6c53fc80000001119a075630000046719c2fee900000089ff1397bc00000010b2fe01f2000004475acf12fb000000866ed3b708000000104eb1017b000004287aeea32a00000082f575ebe30000000fecac7d490000040a74441c7b0000007f926dc9630000000f8ce3c314000003ed411778360000007c453215700000000f2f4a63ae000003d0dbd557ab000000790d3cb7080000000ed3d431ad000003b53f0e251800000075ea0aa4e60000000e7a7540220000039a657539ad00000072db1bd4800000000e2321e1550000038049e0086e0000006fdff329680000000dcdcea58700000366e7454deb0000006cf81664f90000000d7a7059b50000034e38bc44b70000006a230e16660000000d28fc066900000336397bde760000006760658b120000000cd966ee8f0000031ee4da017800000064afaabf480000000c8ba68e4400000308364acab800000062106e4f360000000c3fb099c1000002f2295fd4360000005f824368460000000bf57afc35000002dcb9c77f850000005d04bfbaba0000000bacfbd6b3000002c7e34c44820000005a977b6b960000000b66297f1c000002b3a1d4041b000000583a1106de0000000b20fa7f1a0000029ff15f5f0100000055ec1d72140000000add65930e0000028cce09104600000053ad3fdf030000000a9b61a9180000027a34054bc0000000517d19beca0000000a5ae5e011000002681fa120230000004f5b4eb5360000000a1be98698 (Nat.shiftLeft 0x21662cedfdf000000392d5fd0b1000012c7d145cd29000002093d22871200000037e4f3eb1000001246e01e9ef9000001fc66fe35c200000036a39ba605000011c9424f96af000001efde9687a6000000356931bb930000114ee2ddd154000001e3a229fba1000000343591a12f000010d7ad4ca598000001d7b000bfb20000003308978434000010638d9acf2a000001cc066c7df800000031e220467400000ff2703fa997000001c0a3c82aa600000030c2097acd00000f8442287a5e000001b58677d3050000002fa83161d400000f18f0b5c9f1000001aaace86d610000002e9476e69300000eb069b8cb4d000001a0158fa9ef0000002d86b99b4900000e4a9b70d1db00000195beebc4a30000002c7ed9b64c00000de77488d5570000018ba78357e80000002b7cb80ee400000d86e415036a00000181cde530450000002a80361a4700000d28d9905ead0000017830a820de000000298935e89d00000ccd44da6ae20000016ece6ad8dd00000028979a220800000c741634e5fc00000165a5d3b99e00000027ab4603cd00000c1d3e418dd40000015cb590adc600000026c41d5d7700000bc8adfff22d00000153fc57011c00000025e2048e1400000b7656cb52d40000014b78e339350000002504e0817a00000b262a58899f0000014329f8eee7000000242c96ad9900000ad81ab3fffb0000013b0e62a87f00000023590d0fdc00000a8c1a3fafda0000013324f1b4b9000000228a2a2a9200000a421bb12fc20000012b6c7e067900000021bfd50266000009fa120fc9c200000123e3e6113500000020f9f51be3000009b3f0b29d030000011c8a0ea61f00000020387279030000096fab3ec9df000001155de2d1f80000001f7b3596c70000092d35a5a8210000010e5e53bb9f0000001ec2276ade000008ec8423074b000001078a5883390000001e0d316159000008ad8b3b78ad00000100e0ee22150000001d5c3d5a5e000008703fbaa30f000000fa61174b280000001caf35a7fa0000083496b19fc4000000f409dc4c320000001c06050be4000007fa857560ee000000edda4aef7c0000001b6096b565000007c2019d20bf000000e7d1765e3b0000001abed63f330000078b0100d992000000e1ee7703800000001a20afad620000075579b7c69b000000dc306a6fc800000019860f6b64000007216216ed1b000000d696733d1b00000018eee249fe000006eeb0afadc0000000d11fb8f3ba 7168)) (Nat.shiftLeft (Nat.add 0x33a3cfe9e29800000527c4903afb0000008279db6dc40000324f72b34506000005087bb245280000007fa55d8c7a000031037d7fb477000004e9e8d90f080000007cdff147a900002fbfbd781e12000004cc080fca300000007a2949db1a00002e8400eb7b44000004aed576b83700000077811bf93600002d5017487017000004924d42beb700000074e71dc41900002c23d11713d2000004766bbcfe36000000725b06c6e000002afefff2d69e0000045b2d426a9d0000006fdc8fef07000029e176848907000004408e4365e30000006d6b7385eb000028cb087c82ff000004268b435c960000006b076d2a66000027bb8a8ce96f0000040d20d8643800000068b039ca8a000026b2d264137d000003f44baadbb00000006665979d78000025b0b6a70ce4000003dc08750d610000006427461d51000024b50eec35ce000003c45402d32a00000061f5060147000023bfb3b5ffce000003ad2b313c250000005fce9937c4000022d07e6dc67b000003968aee34260000005db3c2e0ac000021e7495ec3f10000038070382ce40000005ba44747bf00002103efb120520000036ad81dc8df000000599febdf0e000020264d651bcb00000355bfbd87e400000057a677398700001f4e3f4e5282000003412445752800000055b7b105a800001e7ba30f1a030000032d02f2d70100000053d362083700001dae5713f792000003195911e03000000051f954171f00001ce63a8f2ef40000030623fd62a1000000502952146200001c232d74691e000002f3611e83be0000004e6327e92100001b6510747261000002e10dec722f0000004ca6a280b500001aabc4f90f82000002cf27ec1d0a0000004af38fc3ec000019f72d20e969000002bdacafec750000004949be944c000019472bbb8ecb000002ac99d77ba600000047a8fec77c0000189ba4458b770000029bed0f543b00000046112122b0000017f47ae494d70000028ba410aaf90000004481f7563a000017519463cb210000027bbca11dc400000042fb53f926000016b2d6300ede0000026c349272f7000000417d0a84eb0000161826546a5f0000025d09c259eb0000004006ef5138000015816b768eaa0000024e3a1a2ccd0000003e98d78fc3000014ee8cd363850000023fc38eb39c0000003d329948450000145f723baa3a00000231a41fe8680000003bd40b5469000013d40410b2ab00000223d9d8bcad0000003a7d055bea0000134c2b412260 (Nat.shiftLeft 0x92ed039c6c0e00000d821f379e8c0000013b40ad4bf400008f4d81abce3600000d335d614f5a00000134a8b9aaf100008bc3f40e2f7d00000ce65441aa190000012e32ac77700000884fdaaa3fd600000c9afa8eddfe00000127dddd4213000084f0b819d32e00000c51472cbfc500000121a9a68495000081a611e27dc600000c0931327e7f0000011b95662f8800007e6f705c7f2d00000bc2afe8cd5c00000115a07d876000007b4c5ee20cfc00000b7dbacec9810000010fca51a0a70000783c6b0536f100000b3a49879afe0000010a1249b5730000753f24f981c800000af853e4b47d0000010477d01e57000072541f82630300000ab7d1e4a280000000fefa523db600006f7aefc2369900000a78bbaedfaa000000f9994023c900006cb32d377ff700000a3b0993f99e000000f4540c98a7000069fc71b89d8d000009feb40d90e3000000ef2a2d230b0000675659557cdd000009c3b3bbe2b0000000ea1b19d40f000064c0824c38a60000098a0165168a000000e5264d3cbb0000623a8d0f28ba0000095195f63225000000e04b448b4000005fc41c27a1720000091a6a80b354000000db897f579300005d5cd42d2236000008e4783a15bf000000d6e07f9de600005b045bbc5514000008afb87b529e000000d24fc9b894000058ba5b6be23f0000087c24c029b8000000cdd6e454ae0000567e7dc32cf500000849b6a69720000000c975586ab8000054506f2aff6f0000081867edb1de000000c52ab128e80000522fdde5f307000007e83275460d000000c0f67bef000000501c7a080b03000007b9103d59d2000000bcd848482400004e15f56960020000078afb6536a3000000b8cfa7d8b300004c1c039e7efa0000075dee2afd12000000b4dc2e594400004a2e59eed34800000731e2eb0699000000b0fd718cb70000484caf4a82ce00000706d41f37af000000ad330934b000004676bc423660000006dcbc5e7fba000000a97c8f0a51000044ac3afdbeb7000006b3965c3afc000000a5d99eb3ff000042ece73390880000068b5ce7a79a000000a249d5bce0000041387e20283f000006640aeb56930000009eccd38bd500003f8ebe7da7980000063d9b6ca09f0000009b62395abc00003def687bc7cc00000618098b21ad0000009809aa2e4000003c5a3db7c712000005f35080324b00000094c2cacd5800003acf01348ac9000005cf6b9e6499000000918d41b8ff0000394d77530048000005ac565105ce0000008e68b72450000037d565ca95ef0000058a0c1ba0990000008b54d4ec990000366693a1d08000000568889980bb000000885146917200003500c927254100000547c77d3bf9000000855db92d47 7168)) 14336)) 28672)) 57344))
+def szf (i k : ℕ) : ℕ := Nat.land (Nat.shiftRight SzT (Nat.add (Nat.mul 192 i) (Nat.mul 64 k))) 18446744073709551615
+/-- Majorant of `50^n*|hermite n x|`. -/
+def hM (i : ℕ) : ℕ → ℕ
+  | 0 => 1
+  | 1 => i
+  | n+2 => i*hM i (n+1)+(n+1)*2500*hM i n
+def szB (i k : ℕ) : Bool :=
+  Nat.ble ((60000000*hM i (k+2)+200000*hM i (k+3)+500*hM i (k+4)+hM i (k+5))*16777216+f56 (capE i) k*(120000000*50^(k+2)))
+    (szf i k*(120000000*50^(k+2)))
+theorem szT0 : every 601 (fun i => szB i 0) = true := by decide +kernel
+theorem szT1 : every 601 (fun i => szB i 1) = true := by decide +kernel
+theorem szT2 : every 601 (fun i => szB i 2) = true := by decide +kernel
+
+theorem hM_ok {i : ℕ} {x : ℝ} (hx : |x| ≤ (i:ℝ)/50) : ∀ n, |hermite n x| ≤ (hM i n:ℝ)/50^n ∧ |hermite (n+1) x| ≤ (hM i (n+1):ℝ)/50^(n+1) := by
+  intro n
+  induction n with
+  | zero => constructor <;> simp only [hermite,hM] <;> norm_num;exact hx
+  | succ n ih =>
+    refine ⟨ih.2,?_⟩
+    rw [show hermite (n+1+1) x = x*hermite (n+1) x-((n:ℝ)+1)*hermite n x from rfl]
+    refine (abs_sub _ _).trans ?_
+    rw [abs_mul,abs_mul,abs_of_nonneg (by positivity : (0:ℝ) ≤ (n:ℝ)+1)]
+    have h₁ := mul_le_mul hx ih.2 (abs_nonneg _) (by positivity)
+    have h₂ := mul_le_mul_of_nonneg_left ih.1 (by positivity : (0:ℝ) ≤ (n:ℝ)+1)
+    refine (add_le_add h₁ h₂).trans (le_of_eq ?_)
+    rw [show hM i (n+1+1) = i*hM i (n+1)+(n+1)*2500*hM i n from rfl]
+    push_cast
+    rw [pow_succ,pow_succ]
+    field_simp
+    ring
+
+theorem sz_ok {i k : ℕ} (hi : i ≤ 600) (hk : k < 3) {x : ℝ} (hx : |x| ≤ (i:ℝ)/50) {ν : Measure ℝ} [IsProbabilityMeasure ν] {V : ℝ}
+    (hn : Narrow ν V) : |momentCoef ν k x| ≤ (szf i k:ℝ)/16777216 := by
+  have t : szB i k = true := by
+    interval_cases k
+    · exact every_ok szT0 i (by omega)
+    · exact every_ok szT1 i (by omega)
+    exact every_ok szT2 i (by omega)
+  have t := ble_ok t
+  have h := size_ok ((cap_ok hi x hx).1 k hk) hn
+  refine h.trans ?_
+  have a₀ := (hM_ok hx (k+2)).1
+  have a₁ := (hM_ok hx (k+3)).1
+  have a₂ := (hM_ok hx (k+4)).1
+  have a₃ := (hM_ok hx (k+5)).1
+  have t' : ((60000000*(hM i (k+2):ℝ)+200000*hM i (k+3)+500*hM i (k+4)+hM i (k+5))*16777216+(f56 (capE i) k:ℝ)*(120000000*50^(k+2))) ≤
+      (szf i k:ℝ)*(120000000*50^(k+2)) := by exact_mod_cast t
+  have hp : (0:ℝ) < 50^(k+2) := by positivity
+  unfold size wt
+  simp only [show k+2+0 = k+2 from rfl,show k+2+1 = k+3 from rfl,show k+2+2 = k+4 from rfl,show k+2+3 = k+5 from rfl]
+  have e₁ : (hM i (k+3):ℝ)/50^(k+3) = (hM i (k+3):ℝ)/50/50^(k+2) := by rw [pow_succ 50 (k+2)];field_simp
+  have e₂ : (hM i (k+4):ℝ)/50^(k+4) = (hM i (k+4):ℝ)/2500/50^(k+2) := by rw [show k+4 = k+2+2 from rfl,pow_add 50 (k+2)];field_simp;norm_num
+  have e₃ : (hM i (k+5):ℝ)/50^(k+5) = (hM i (k+5):ℝ)/125000/50^(k+2) := by rw [show k+5 = k+2+3 from rfl,pow_add 50 (k+2)];field_simp;norm_num
+  rw [e₁] at a₁
+  rw [e₂] at a₂
+  rw [e₃] at a₃
+  have b : (hM i (k+2):ℝ)/50^(k+2)/2+(hM i (k+3):ℝ)/50/50^(k+2)/12+(hM i (k+4):ℝ)/2500/50^(k+2)/96+(hM i (k+5):ℝ)/125000/50^(k+2)/960+
+      (f56 (capE i) k:ℝ)/16777216 ≤ (szf i k:ℝ)/16777216 := by
+    rw [←sub_nonneg] at t' ⊢
+    have := div_nonneg t' (show (0:ℝ) ≤ 16777216*(120000000*50^(k+2)) by positivity)
+    refine this.trans (le_of_eq ?_)
+    field_simp
+    ring
+  linarith only [a₀,a₁,a₂,a₃,b]
+
+/-- Bound of the four factors, in units `1/(50000000*2^24)`: `|z| ≤ i/50`, `|y| ≤ s/1000`, `|z+y| ≤ g/1000`. -/
+def tbF (i s g : ℕ) : ℕ :=
+  seqN (Nat.succ (Nat.div s 20)) fun j => seqN (Nat.mul g (Nat.add (Nat.mul i s) 50000)) fun P =>
+  seqN (szf i 1) fun z₁ => seqN (szf i 2) fun z₂ => seqN (szf j 1) fun y₁ => seqN (szf j 2) fun y₂ =>
+  Nat.add (Nat.add (Nat.mul P (Nat.add 16777216 (Nat.add (szf i 0) (szf j 0))))
+    (Nat.add (Nat.mul 50 (Nat.add (Nat.mul z₁ (Nat.add 1000000 (Nat.mul s s))) (Nat.mul 1000 (Nat.mul z₂ s))))
+      (Nat.mul 20000 (Nat.add (Nat.mul y₁ (Nat.add 2500 (Nat.mul i i))) (Nat.mul 50 (Nat.mul y₂ i))))))
+    (Nat.succ (Nat.div (Nat.mul 275000 (Nat.add (Nat.mul z₁ y₂) (Nat.mul z₂ y₁))) 16777216))
+
+theorem lead_le {x y α m₀ m₁ m₂ P a b₀ b₁ b₂ : ℝ} (hα : α ∈ Icc (0:ℝ) 1) (hP : |Adjacent.poly x y| ≤ P) (hy : |y| ≤ a)
+    (h₀ : |m₀| ≤ b₀) (h₁ : |m₁| ≤ b₁) (h₂ : |m₂| ≤ b₂) : |leading x y m₀ m₁ m₂ α| ≤ b₁*(1+a^2)+b₂*a+P*b₀ := by
+  have hq : |y^2-1| ≤ 1+a^2 := by
+    refine (abs_sub _ _).trans ?_
+    rw [abs_pow,abs_one]
+    have := mul_le_mul hy hy (abs_nonneg _) ((abs_nonneg _).trans hy)
+    linarith only [this]
+  have hα' : |α| ≤ 1 := by rw [abs_of_nonneg hα.1];exact hα.2
+  unfold leading
+  refine (abs_sub _ _).trans ((add_le_add_left (abs_add_le _ _) _).trans ?_)
+  rw [abs_mul,abs_mul,abs_mul,abs_mul]
+  have a₁ := mul_le_mul h₁ hq (abs_nonneg _) ((abs_nonneg _).trans h₁)
+  have a₂ := mul_le_mul h₂ hy (abs_nonneg _) ((abs_nonneg _).trans h₂)
+  have a₃ := mul_le_mul (mul_le_mul hP hα' (abs_nonneg _) ((abs_nonneg _).trans hP)) h₀ (abs_nonneg _) (by
+    rw [mul_one];exact (abs_nonneg _).trans hP)
+  rw [mul_one] at a₃
+  linarith only [a₁,a₂,a₃]
+
+theorem mid_term {ρ ξ : Measure ℝ} [IsProbabilityMeasure ρ] [IsProbabilityMeasure ξ]
+    (h : Narrow ρ 0.0102) (k : Narrow ξ 0.0102) {z y : ℝ} (t : ℝ) {i s g : ℕ} (hi : i ≤ 600) (hs : s/20+1 ≤ 600)
+    (hz : |z| ≤ (i:ℝ)/50) (hy : |y| ≤ (s:ℝ)/1000) (hg : |z+y| ≤ (g:ℝ)/1000) {w : ℝ} (hw : centerScale z y t ≤ front t*w) :
+    |centerScale z y t*Adjacent.poly z y| ≤ front t*(w*(1.01*((tbF i s g:ℝ)/838860800000000))) ∧
+    |centerScale z y t*leftFactor ρ ξ z y t| ≤ front t*(w*(1.01*((tbF i s g:ℝ)/838860800000000))) ∧
+    |centerScale z y t*rightFactor ρ ξ z y t| ≤ front t*(w*(1.01*((tbF i s g:ℝ)/838860800000000))) ∧
+    |chordPrice ρ ξ (z+y) t z| ≤ front t*(w*(1.01*((tbF i s g:ℝ)/838860800000000))) := by
+  have h' : Narrow ρ 0.011 := ⟨h.strip,h.zero,h.variance.trans (by norm_num)⟩
+  have k' : Narrow ξ 0.011 := ⟨k.strip,k.zero,k.variance.trans (by norm_num)⟩
+  have hc := (center_mass z y t).2
+  have hy' : |y| ≤ ((s/20+1:ℕ):ℝ)/50 := by
+    refine hy.trans ?_
+    rw [div_le_div_iff₀ (by norm_num) (by norm_num)]
+    exact_mod_cast (by omega : s*50 ≤ (s/20+1)*1000)
+  have z₀ := sz_ok hi (k:=0) (by norm_num) hz h
+  have z₁ := sz_ok hi (k:=1) (by norm_num) hz h
+  have z₂ := sz_ok hi (k:=2) (by norm_num) hz h
+  have y₀ := sz_ok hs (k:=0) (by norm_num) hy' k
+  have y₁ := sz_ok hs (k:=1) (by norm_num) hy' k
+  have y₂ := sz_ok hs (k:=2) (by norm_num) hy' k
+  have hP : |Adjacent.poly z y| ≤ (g:ℝ)/1000*((i:ℝ)/50*((s:ℝ)/1000)+1) := by
+    unfold Adjacent.poly
+    rw [abs_mul]
+    refine mul_le_mul hg ((abs_sub _ _).trans ?_) (abs_nonneg _) (by positivity)
+    rw [abs_mul,abs_one]
+    have := mul_le_mul hz hy (abs_nonneg _) (by positivity)
+    linarith only [this]
+  have hP' : |Adjacent.poly y z| ≤ (g:ℝ)/1000*((i:ℝ)/50*((s:ℝ)/1000)+1) := by rw [poly_comm];exact hP
+  have hr := correction_size h' k' z₁ z₂ y₁ y₂
+  have hn := (normalizer_range h' k' z y t).1
+  have hα := (center_mass z y t).1
+  have hl := lead_le hα hP hy z₀ z₁ z₂
+  have hl' := lead_le (α:=1-centerMass z y t) ⟨by linarith only [hα.2],by linarith only [hα.1]⟩ hP' hz y₀ y₁ y₂
+  have hN : (0:ℝ) < normalizer ρ ξ z y t := lt_of_lt_of_le (by norm_num) hn
+  set j := s/20+1
+  have u : (0.0055*((szf i 1:ℝ)/16777216*((szf j 2:ℝ)/16777216)+(szf i 2:ℝ)/16777216*((szf j 1:ℝ)/16777216))) ≤
+      ((275000*(szf i 1*szf j 2+szf i 2*szf j 1)/16777216+1:ℕ):ℝ)/838860800000000 := by
+    have := cdN_ok (275000*(szf i 1*szf j 2+szf i 2*szf j 1)) (d:=16777216) (by norm_num)
+    unfold cdN at this
+    have := div_le_div_of_nonneg_right this (by norm_num : (0:ℝ) ≤ 838860800000000)
+    refine le_trans (le_of_eq ?_) this
+    push_cast
+    ring
+  have eB : (tbF i s g:ℝ) = (g:ℝ)*(i*s+50000)*(16777216+((szf i 0:ℝ)+szf j 0))+(50*((szf i 1:ℝ)*(1000000+(s:ℝ)*s)+1000*((szf i 2:ℝ)*s))+
+      20000*((szf j 1:ℝ)*(2500+(i:ℝ)*i)+50*((szf j 2:ℝ)*i)))+((275000*(szf i 1*szf j 2+szf i 2*szf j 1)/16777216+1:ℕ):ℝ) := by
+    unfold tbF
+    simp only [seqN_eq]
+    change ((g*(i*s+50000)*(16777216+(szf i 0+szf j 0))+(50*(szf i 1*(1000000+s*s)+1000*(szf i 2*s))+
+      20000*(szf j 1*(2500+i*i)+50*(szf j 2*i)))+(275000*(szf i 1*szf j 2+szf i 2*szf j 1)/16777216+1):ℕ):ℝ) = _
+    push_cast
+    ring
+  set Q := ((275000*(szf i 1*szf j 2+szf i 2*szf j 1)/16777216+1:ℕ):ℝ) with hQ
+  have hQ0 : 0 ≤ Q := Nat.cast_nonneg _
+  set LL := (szf i 1:ℝ)/16777216*(1+((s:ℝ)/1000)^2)+(szf i 2:ℝ)/16777216*((s:ℝ)/1000)+(g:ℝ)/1000*((i:ℝ)/50*((s:ℝ)/1000)+1)*((szf i 0:ℝ)/16777216) with hLL
+  set RR := (szf j 1:ℝ)/16777216*(1+((i:ℝ)/50)^2)+(szf j 2:ℝ)/16777216*((i:ℝ)/50)+(g:ℝ)/1000*((i:ℝ)/50*((s:ℝ)/1000)+1)*((szf j 0:ℝ)/16777216) with hRR
+  have L0 : 0 ≤ LL := (abs_nonneg _).trans hl
+  have R0 : 0 ≤ RR := (abs_nonneg _).trans hl'
+  have P0 := (abs_nonneg _).trans hP
+  have eT : (tbF i s g:ℝ)/838860800000000 = (g:ℝ)/1000*((i:ℝ)/50*((s:ℝ)/1000)+1)+LL+RR+Q/838860800000000 := by
+    rw [eB,hLL,hRR];ring
+  have w0 : 0 < front t*w := lt_of_lt_of_le hc hw
+  have key : ∀ X, |X| ≤ 1.01*((tbF i s g:ℝ)/838860800000000) → |centerScale z y t*X| ≤ front t*(w*(1.01*((tbF i s g:ℝ)/838860800000000))) := by
+    intro X hX
+    rw [abs_mul,abs_of_pos hc,←mul_assoc]
+    exact mul_le_mul hw hX (abs_nonneg _) w0.le
+  rw [eT] at key ⊢
+  set PP := (g:ℝ)/1000*((i:ℝ)/50*((s:ℝ)/1000)+1)
+  have bl : |leftFactor ρ ξ z y t| ≤ 1.006*(LL+Q/838860800000000) := by
+    unfold leftFactor principal
+    rw [abs_div,abs_of_pos hN,div_le_iff₀ hN]
+    refine (abs_add_le _ _).trans ?_
+    have a := mul_le_mul_of_nonneg_left hn (show 0 ≤ 1.006*(LL+Q/838860800000000) by positivity)
+    linarith only [a,hl,hr,u,L0,hQ0]
+  have br : |rightFactor ρ ξ z y t| ≤ 1.006*(RR+Q/838860800000000) := by
+    unfold rightFactor principal
+    rw [abs_div,abs_of_pos hN,div_le_iff₀ hN]
+    refine (abs_add_le _ _).trans ?_
+    have a := mul_le_mul_of_nonneg_left hn (show 0 ≤ 1.006*(RR+Q/838860800000000) by positivity)
+    linarith only [a,hl',hr,u,R0,hQ0]
+  refine ⟨key _ (by linarith only [hP,P0,L0,R0,hQ0]),key _ (by linarith only [bl,P0,L0,R0,hQ0]),key _ (by linarith only [br,P0,L0,R0,hQ0]),?_⟩
+  rw [price_decomposition h' k',show z+y-z = y by ring]
+  refine key _ ?_
+  refine (abs_add_le _ _).trans ((add_le_add_left (abs_add_le _ _) _).trans ?_)
+  rw [abs_mul,abs_mul,abs_of_nonneg (raw_pos ρ),abs_of_nonneg (raw_pos ξ)]
+  have h₁ := mul_le_mul h.variance bl (abs_nonneg _) (by norm_num)
+  have h₂ := mul_le_mul k.variance br (abs_nonneg _) (by norm_num)
+  change rawMoment ρ 2*_ ≤ _ at h₁
+  change rawMoment ξ 2*_ ≤ _ at h₂
+  linarith only [h₁,h₂,hP,P0,L0,R0,hQ0]
+
+theorem tail_far2 : E 11.8 ≤ 1.1e-30 := by
+  refine (Real.exp_le_exp.mpr ?_).trans ((exp_power 69).trans (by norm_num))
+  norm_num
+
+/-- Ordinates outside the tables. -/
+theorem far_term2 {ρ ξ : Measure ℝ} [IsProbabilityMeasure ρ] [IsProbabilityMeasure ξ]
+    (h : Narrow ρ 0.0102) (k : Narrow ξ 0.0102) {z y : ℝ} (t : ℝ) (hz : |z| ≤ 14) (hy : |y| ≤ 14)
+    (hf : 11.8 ≤ |z| ∨ 11.8 ≤ |y|) :
+    |centerScale z y t*Adjacent.poly z y| ≤ front t*(9e-13*(exp t+1)/1401) ∧
+    |centerScale z y t*leftFactor ρ ξ z y t| ≤ front t*(9e-13*(exp t+1)/1401) ∧
+    |centerScale z y t*rightFactor ρ ξ z y t| ≤ front t*(9e-13*(exp t+1)/1401) ∧
+    |chordPrice ρ ξ (z+y) t z| ≤ front t*(9e-13*(exp t+1)/1401) := by
+  have h' : Narrow ρ 0.011 := ⟨h.strip,h.zero,h.variance.trans (by norm_num)⟩
+  have k' : Narrow ξ 0.011 := ⟨k.strip,k.zero,k.variance.trans (by norm_num)⟩
+  have hw := (center_mass z y t).2
+  have hF := front_pos t
+  have ht := Real.exp_pos t
+  have hs : centerScale z y t ≤ front t*(1.1e-30*(exp t+1)) := by
+    obtain ⟨h₁,h₂⟩ := scale_crude z y t
+    have h₃ := tail_far2
+    rcases hf with hf|hf
+    · refine h₁.trans (mul_le_mul_of_nonneg_left ?_ hF.le)
+      have := mul_le_mul_of_nonneg_left ((E_mono (by norm_num) hf).trans h₃) ht.le
+      linarith only [this]
+    refine h₂.trans (mul_le_mul_of_nonneg_left ?_ hF.le)
+    have := (E_mono (by norm_num) hf).trans h₃
+    linarith only [this,ht]
+  have key : ∀ X, |X| ≤ 4.6e14 → |centerScale z y t*X| ≤ front t*(9e-13*(exp t+1)/1401)*0.95 := by
+    intro X hX
+    rw [abs_mul,abs_of_pos hw]
+    refine (mul_le_mul hs hX (abs_nonneg _) (by positivity)).trans ?_
+    have h₁ := mul_pos hF ht
+    linarith only [h₁,hF]
+  have hpos : 0 ≤ front t*(9e-13*(exp t+1)/1401) := by positivity
+  obtain ⟨hl,hr⟩ := factor_crude h' k' t hz hy
+  have hp := poly_crude hz hy
+  refine ⟨(key _ (hp.trans (by norm_num))).trans (by linarith only [hpos]),(key _ hl).trans
+    (by linarith only [hpos]),(key _ hr).trans (by linarith only [hpos]),?_⟩
+  rw [price_decomposition h' k',show z+y-z = y by ring]
+  refine (key _ ?_).trans (by linarith only [hpos])
+  refine (abs_add_le _ _).trans ((add_le_add_left (abs_add_le _ _) _).trans ?_)
+  rw [abs_mul,abs_mul,abs_of_nonneg (raw_pos ρ),abs_of_nonneg (raw_pos ξ)]
+  have h₁ := mul_le_mul h.variance hl (abs_nonneg _) (by norm_num)
+  have h₂ := mul_le_mul k.variance hr (abs_nonneg _) (by norm_num)
+  change rawMoment ρ 2*_ ≤ _ at h₁
+  change rawMoment ξ 2*_ ≤ _ at h₂
+  norm_num at h₁ h₂ hp ⊢
+  linarith only [h₁,h₂,hp]
+
+theorem split_sum2 {I J : Finset ℤ} (hJ : J ⊆ I) {F T : ℝ} (hF : 0 < F) {f c e τ : ℤ → ℝ}
+    (h₁ : ∀ n ∈ J, |f n-F*c n| ≤ F*e n) (h₂ : ∀ n ∈ I, n ∉ J → |f n| ≤ F*τ n) (h₃ : ∑ n ∈ I \ J, τ n ≤ T) :
+    |∑ n ∈ I, f n-F*∑ n ∈ J, c n| ≤ F*(∑ n ∈ J, e n+T) := by
+  have h₃' : |∑ n ∈ J, f n-F*∑ n ∈ J, c n| ≤ F*∑ n ∈ J, e n := by
+    rw [Finset.mul_sum,Finset.mul_sum,←Finset.sum_sub_distrib]
+    exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum h₁)
+  have h₄ : |∑ n ∈ I \ J, f n| ≤ F*T := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_sum fun n hn => h₂ n
+      (Finset.mem_sdiff.mp hn).1 (Finset.mem_sdiff.mp hn).2).trans ?_)
+    rw [←Finset.mul_sum]
+    exact mul_le_mul_of_nonneg_left h₃ hF.le
+  rw [←Finset.sum_sdiff hJ]
+  obtain ⟨a₁,a₂⟩ := abs_le.mp h₃'
+  obtain ⟨b₁,b₂⟩ := abs_le.mp h₄
+  exact abs_le.mpr ⟨by linarith only [a₁,b₁],by linarith only [a₂,b₂]⟩
+end Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rq
+end
+end
+
+/- Source module: R17ColCut -/
+@[expose] public section
+
+/-! E.17, force columns: a block with fewer ordinates; the ordinates left out are summed in 16 groups. -/
+open MeasureTheory ProbabilityTheory Set
+noncomputable section
+namespace Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rq
+open Parameters Reference Remote Trace Gain MatrixProof Adjacent Transfer Central Local TableBound
+open PacketEstimate Saving.Near Adjacent.OneSided Geo.OuterTrial.FineGate V13.Discrete
+open Rc
+open Real (exp)
+set_option maxHeartbeats 4000000
+set_option autoImplicit false
+set_option exponentiation.threshold 600
+
+/-- `min x c`. -/
+def mn (x c : ℕ) : ℕ := Nat.sub x (Nat.sub x c)
+theorem mn_eq (x c : ℕ) : mn x c = min x c := by change x-(x-c) = _;omega
+/-- Group `j` above the ordinates: `c+2^j-1 ≤ n ≤ c+2^(j+1)-2`. -/
+def hiB (R G c j : ℕ) : ℕ :=
+  seqN (Nat.pow 2 j) fun w => seqN (Nat.sub (Nat.add c w) 1) fun u => seqN (Nat.sub (Nat.add u w) 1) fun v =>
+  Nat.mul (Nat.mul w (Nat.add (gau (Nat.mul 20 u)) 128))
+    (tbF (mn v 590) (mn (Nat.add (Nat.add (Nat.sub G (Nat.mul 20 u)) (Nat.sub (Nat.mul 20 v) G)) R) 11800) (Nat.add G R))
+/-- Group `j` below the ordinates: `lo+1-2^(j+1) ≤ n ≤ lo-2^j`, with `lo = lp-ln` and `s = G-20 lo`. -/
+def loB (R G lp ln s j : ℕ) : ℕ :=
+  seqN (Nat.pow 2 j) fun w => seqN (Nat.sub (Nat.mul 2 w) 1) fun v =>
+  Nat.mul (Nat.mul w (Nat.add (gau (Nat.sub (Nat.add s (Nat.mul 20 w)) R)) 128))
+    (tbF (mn (Nat.add (Nat.sub (Nat.add ln v) lp) (Nat.sub lp w)) 590) (mn (Nat.add (Nat.add s (Nat.mul 20 v)) R) 11800) (Nat.add G R))
+def sm8 (f : ℕ → ℕ) : ℕ := Nat.rec (motive := fun _ => ℕ) 0 (fun i r => Nat.add r (f i)) 8
+/-- `2^128` times the total of the groups and of the far ordinates. -/
+def tot8 (x : ℕ) : ℕ := Nat.add (Nat.div (Nat.mul x 101) 83886080000000000) 306254130228844617117037148
+def cX (R G : ℕ) (lo : ℤ) (m : ℕ) : ℕ := seqN (Int.toNat (za lo (Int.ofNat m))) fun c => tot8 (sm8 fun j => hiB R G c j)
+def cY (R G : ℕ) (lo : ℤ) : ℕ :=
+  seqN (Int.toNat lo) fun lp => seqN (Int.toNat (Int.neg lo)) fun ln => seqN (Nat.sub (Nat.add G (Nat.mul 20 ln)) (Nat.mul 20 lp)) fun s =>
+  tot8 (sm8 fun j => loB R G lp ln s j)
+def rangeA (R G : ℕ) (lo : ℤ) (m n₀ k : ℕ) : Bool :=
+  decide (R ≤ 16 ∧ m ≤ 1151 ∧ n₀+k ≤ 180 ∧ -575 ≤ lo ∧ lo+m ≤ 576 ∧
+    (G:ℤ)-20*lo+R ≤ 11900 ∧ 20*(lo+m)-G+R ≤ 11900 ∧ 335 ≤ lo+m ∧ 6680+(R:ℤ) ≤ G-20*lo)
+
+theorem sm8_eq (f : ℕ → ℕ) : sm8 f = ∑ j ∈ Finset.range 8, f j := by
+  simp only [Finset.sum_range_succ,Finset.sum_range_zero];rfl
+theorem tot8_ok (x : ℕ) : (x:ℝ)*(1.01/838860800000000)+340282366920938463463374607431768211456*9e-13 ≤ tot8 x := by
+  have h : (x:ℝ)*101 ≤ ((x*101/83886080000000000:ℕ):ℝ)*83886080000000000+83886080000000000 := by
+    have := (Nat.lt_div_mul_add (a:=x*101) (b:=83886080000000000) (by norm_num)).le
+    exact_mod_cast this
+  change _ ≤ ((x*101/83886080000000000+306254130228844617117037148:ℕ):ℝ)
+  push_cast at h ⊢
+  linarith only [h]
+
+/-- The four terms of an ordinate left out. -/
+def Four (ρ ξ : Measure ℝ) (g t : ℝ) (n : ℤ) (B : ℝ) : Prop :=
+  |centerScale (n/50) (g-n/50) t*Adjacent.poly (n/50) (g-n/50)| ≤ front t*B ∧
+  |centerScale (n/50) (g-n/50) t*leftFactor ρ ξ (n/50) (g-n/50) t| ≤ front t*B ∧
+  |centerScale (n/50) (g-n/50) t*rightFactor ρ ξ (n/50) (g-n/50) t| ≤ front t*B ∧
+  |chordPrice ρ ξ ((n:ℝ)/50+(g-n/50)) t (n/50)| ≤ front t*B
+theorem Four.mono {ρ ξ : Measure ℝ} {g t : ℝ} {n : ℤ} {B B' : ℝ} (h : Four ρ ξ g t n B) (hb : B ≤ B') : Four ρ ξ g t n B' := by
+  have := mul_le_mul_of_nonneg_left hb (front_pos t).le
+  exact ⟨h.1.trans this,h.2.1.trans this,h.2.2.1.trans this,h.2.2.2.trans this⟩
+
+theorem hi_term {ρ ξ : Measure ℝ} [IsProbabilityMeasure ρ] [IsProbabilityMeasure ξ]
+    (h : Narrow ρ 0.0102) (k : Narrow ξ 0.0102) {R G c j : ℕ} {g : ℝ} (t : ℝ) (hg : |g-(G:ℝ)/1000| ≤ (R:ℝ)/1000)
+    {n : ℤ} (h₁ : (c:ℤ)+2^j-1 ≤ n) (h₂ : n < c+2^j-1+2^j) (hc : c+2^j ≤ 800) (hz : |(n:ℝ)/50| < 11.8) (hy : |g-n/50| < 11.8) :
+    Four ρ ξ g t n (exp t*((hiB R G c j:ℝ)/2^j/340282366920938463463374607431768211456*(1.01/838860800000000))) := by
+  have hw : 0 < 2^j := by positivity
+  obtain ⟨w,hw'⟩ : ∃ w, w = 2^j := ⟨_,rfl⟩
+  have hwz : (2:ℤ)^j = (w:ℤ) := by rw [hw'];push_cast;rfl
+  have hwr : (2:ℝ)^j = (w:ℝ) := by rw [hw'];push_cast;rfl
+  rw [hwz] at h₁ h₂
+  rw [hwr]
+  rw [←hw'] at hw hc
+  obtain ⟨N,rfl⟩ : ∃ N : ℕ, n = (N:ℤ) := ⟨n.toNat,by omega⟩
+  rw [Int.cast_natCast] at hz hy
+  obtain ⟨gg₁,gg₂⟩ := abs_le.mp hg
+  have hN : N ≤ 590 := by
+    rw [abs_of_nonneg (by positivity)] at hz
+    have : (N:ℝ) < ((590:ℕ):ℝ) := by push_cast;linarith only [hz]
+    exact_mod_cast this.le
+  set u := c+w-1 with hu
+  set v := u+w-1 with hv
+  have hi : ((mn v 590:ℕ):ℝ) ≥ N := by rw [mn_eq];exact_mod_cast (by omega : N ≤ min v 590)
+  set σ := (G-20*u)+(20*v-G) with hσ
+  have hS : |g-(N:ℝ)/50| ≤ ((mn (σ+R) 11800:ℕ):ℝ)/1000 := by
+    rw [mn_eq,Nat.cast_min]
+    rw [le_div_iff₀ (by norm_num)]
+    refine le_min ?_ (by push_cast;linarith only [hy])
+    have a : (G:ℝ)-20*N ≤ σ := by
+      have : (G:ℤ)-20*N ≤ σ := by omega
+      exact_mod_cast this
+    have b : 20*(N:ℝ)-G ≤ σ := by
+      have : 20*(N:ℤ)-G ≤ σ := by omega
+      exact_mod_cast this
+    push_cast
+    have q : |g-(N:ℝ)/50| ≤ ((σ:ℝ)+R)/1000 := abs_le.mpr ⟨by linarith only [b,gg₁],by linarith only [a,gg₂]⟩
+    linarith only [q]
+  have hG : |(N:ℝ)/50+(g-N/50)| ≤ ((G+R:ℕ):ℝ)/1000 := by
+    rw [show (N:ℝ)/50+(g-N/50) = g by ring]
+    have p : (0:ℝ) ≤ G := Nat.cast_nonneg _
+    push_cast
+    exact abs_le.mpr ⟨by linarith only [gg₁,p],by linarith only [gg₂]⟩
+  have hE : exp t*E ((N:ℝ)/50) ≤ exp t*(((gau (20*u):ℝ)+128)/340282366920938463463374607431768211456) := by
+    refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos t).le
+    rw [le_div_iff₀ (by norm_num)]
+    refine le_trans (mul_le_mul_of_nonneg_right (E_mono (x:=((20*u:ℕ):ℝ)/1000) (by positivity) ?_) (by norm_num)) (gau_bounds (by omega)).1
+    rw [abs_of_nonneg (by positivity)]
+    have : (u:ℝ) ≤ N := by exact_mod_cast (by omega : u ≤ N)
+    push_cast
+    linarith only [this]
+  have m := mid_term h k t (z:=(N:ℝ)/50) (y:=g-N/50) (i:=mn v 590) (s:=mn (σ+R) 11800) (g:=G+R)
+    (by rw [mn_eq];omega) (by rw [mn_eq];omega) (by rw [abs_of_nonneg (by positivity)];linarith only [hi]) hS hG
+    ((scale_crude _ _ t).1.trans (le_trans (by linarith only []) (mul_le_mul_of_nonneg_left hE (front_pos t).le)))
+  have e : (hiB R G c j:ℝ) = (w:ℝ)*((gau (20*u):ℝ)+128)*(tbF (mn v 590) (mn (σ+R) 11800) (G+R):ℝ) := by
+    unfold hiB
+    simp only [seqN_eq]
+    change ((2^j*(gau (20*(c+2^j-1))+128)*tbF (mn (c+2^j-1+2^j-1) 590) (mn ((G-20*(c+2^j-1))+(20*(c+2^j-1+2^j-1)-G)+R) 11800) (G+R):ℕ):ℝ) = _
+    rw [←hw',←hu,←hv,←hσ]
+    push_cast
+    ring
+  unfold Four
+  rw [Int.cast_natCast]
+  rw [e]
+  have hwp : (0:ℝ) < w := by exact_mod_cast hw
+  have e2 : exp t*((w:ℝ)*((gau (20*u):ℝ)+128)*(tbF (mn v 590) (mn (σ+R) 11800) (G+R):ℝ)/w/340282366920938463463374607431768211456*(1.01/838860800000000)) =
+    exp t*(((gau (20*u):ℝ)+128)/340282366920938463463374607431768211456)*(1.01*((tbF (mn v 590) (mn (σ+R) 11800) (G+R):ℝ)/838860800000000)) := by
+    field_simp
+  rw [e2]
+  exact m
+
+theorem lo_term {ρ ξ : Measure ℝ} [IsProbabilityMeasure ρ] [IsProbabilityMeasure ξ]
+    (h : Narrow ρ 0.0102) (k : Narrow ξ 0.0102) {R G lp ln s j : ℕ} {g : ℝ} (t : ℝ) (hg : |g-(G:ℝ)/1000| ≤ (R:ℝ)/1000)
+    {n lo : ℤ} (hl : lo = (lp:ℤ)-ln) (hs : (s:ℤ) = G-20*lo) (hsR : R ≤ s) (hs' : s ≤ 11900)
+    (h₁ : lo+1-2^j-2^j ≤ n) (h₂ : n < lo+1-2^j) (hc : 2^j ≤ 200) (hz : |(n:ℝ)/50| < 11.8) (hy : |g-n/50| < 11.8) :
+    Four ρ ξ g t n ((loB R G lp ln s j:ℝ)/2^j/340282366920938463463374607431768211456*(1.01/838860800000000)) := by
+  have hw : 0 < 2^j := by positivity
+  obtain ⟨w,hw'⟩ : ∃ w, w = 2^j := ⟨_,rfl⟩
+  have hwz : (2:ℤ)^j = (w:ℤ) := by rw [hw'];push_cast;rfl
+  have hwr : (2:ℝ)^j = (w:ℝ) := by rw [hw'];push_cast;rfl
+  rw [hwz] at h₁ h₂
+  rw [hwr]
+  rw [←hw'] at hw hc
+  obtain ⟨gg₁,gg₂⟩ := abs_le.mp hg
+  have hN : n.natAbs ≤ 590 := by
+    rw [abs_div,abs_of_pos (by norm_num : (0:ℝ) < 50),←abs_cast] at hz
+    have : (n.natAbs:ℝ) < ((590:ℕ):ℝ) := by push_cast;linarith only [hz]
+    exact_mod_cast this.le
+  set v := 2*w-1 with hv
+  set a := (ln+v-lp)+(lp-w) with ha
+  have hi : |(n:ℝ)/50| ≤ ((mn a 590:ℕ):ℝ)/50 := by
+    rw [abs_div,abs_of_pos (by norm_num : (0:ℝ) < 50),←abs_cast,mn_eq]
+    refine div_le_div_of_nonneg_right ?_ (by norm_num)
+    exact_mod_cast (by omega : n.natAbs ≤ min a 590)
+  have hS : |g-(n:ℝ)/50| ≤ ((mn (s+20*v+R) 11800:ℕ):ℝ)/1000 := by
+    rw [mn_eq,Nat.cast_min]
+    rw [le_div_iff₀ (by norm_num)]
+    refine le_min ?_ (by push_cast;linarith only [hy])
+    have a : (G:ℝ)-20*n ≤ s+20*v := by exact_mod_cast (by omega : (G:ℤ)-20*n ≤ s+20*v)
+    have b : (0:ℝ) ≤ (G:ℝ)-20*n := by exact_mod_cast (by omega : (0:ℤ) ≤ G-20*n)
+    have p : (0:ℝ) ≤ v := Nat.cast_nonneg _
+    have p' : (0:ℝ) ≤ s := Nat.cast_nonneg _
+    push_cast
+    have q : |g-(n:ℝ)/50| ≤ ((s:ℝ)+20*v+R)/1000 := abs_le.mpr ⟨by linarith only [b,gg₁,p,p'],by linarith only [a,gg₂]⟩
+    linarith only [q]
+  have hG : |(n:ℝ)/50+(g-n/50)| ≤ ((G+R:ℕ):ℝ)/1000 := by
+    rw [show (n:ℝ)/50+(g-n/50) = g by ring]
+    have p : (0:ℝ) ≤ G := Nat.cast_nonneg _
+    push_cast
+    exact abs_le.mpr ⟨by linarith only [gg₁,p],by linarith only [gg₂]⟩
+  have hE : E (g-(n:ℝ)/50) ≤ ((gau (s+20*w-R):ℝ)+128)/340282366920938463463374607431768211456 := by
+    rw [le_div_iff₀ (by norm_num)]
+    refine le_trans (mul_le_mul_of_nonneg_right (E_mono (x:=((s+20*w-R:ℕ):ℝ)/1000) (by positivity) ?_) (by norm_num)) (gau_bounds (by omega)).1
+    have a : ((s+20*w-R:ℕ):ℝ) ≤ (G:ℝ)-20*n-R := by exact_mod_cast (by omega : ((s+20*w-R:ℕ):ℤ) ≤ (G:ℤ)-20*n-R)
+    exact le_trans (by linarith only [a,gg₁]) (le_abs_self _)
+  have m := mid_term h k t (z:=(n:ℝ)/50) (y:=g-n/50) (i:=mn a 590) (s:=mn (s+20*v+R) 11800) (g:=G+R)
+    (by rw [mn_eq];omega) (by rw [mn_eq];omega) hi hS hG
+    ((scale_crude _ _ t).2.trans (mul_le_mul_of_nonneg_left hE (front_pos t).le))
+  have e : (loB R G lp ln s j:ℝ) = (w:ℝ)*((gau (s+20*w-R):ℝ)+128)*(tbF (mn a 590) (mn (s+20*v+R) 11800) (G+R):ℝ) := by
+    unfold loB
+    simp only [seqN_eq]
+    change ((2^j*(gau (s+20*2^j-R)+128)*tbF (mn ((ln+(2*2^j-1)-lp)+(lp-2^j)) 590) (mn (s+20*(2*2^j-1)+R) 11800) (G+R):ℕ):ℝ) = _
+    rw [←hw',←hv,←ha]
+    push_cast
+    ring
+  unfold Four
+  rw [e]
+  have hwp : (0:ℝ) < w := by exact_mod_cast hw
+  have e2 : ((w:ℝ)*((gau (s+20*w-R):ℝ)+128)*(tbF (mn a 590) (mn (s+20*v+R) 11800) (G+R):ℝ)/w/340282366920938463463374607431768211456*(1.01/838860800000000)) =
+    (((gau (s+20*w-R):ℝ)+128)/340282366920938463463374607431768211456)*(1.01*((tbF (mn a 590) (mn (s+20*v+R) 11800) (G+R):ℝ)/838860800000000)) := by
+    field_simp
+  rw [e2]
+  exact m
+
+/-- Bound of all ordinates left out, with the two numbers of the block. -/
+def tauA (X Y : ℕ) (t : ℝ) : ℝ := exp t*((X:ℝ)/340282366920938463463374607431768211456)+(Y:ℝ)/340282366920938463463374607431768211456
+
+/-- Majorant of one ordinate. -/
+def majo (lo : ℤ) (c : ℕ) (L H : ℕ → ℝ) (t : ℝ) (n : ℤ) : ℝ :=
+  9e-13*(exp t+1)/1401+(∑ j ∈ Finset.range 8, if n ∈ Finset.Ico (lo+1-2^j-2^j) (lo+1-2^j) then L j/2^j else 0)+
+    exp t*∑ j ∈ Finset.range 8, if n ∈ Finset.Ico ((c:ℤ)+2^j-1) ((c:ℤ)+2^j-1+2^j) then H j/2^j else 0
+
+theorem group_sum (I : Finset ℤ) (a : ℕ → ℤ) (L : ℕ → ℝ) (hL : ∀ j, 0 ≤ L j) :
+    ∑ n ∈ I, ∑ j ∈ Finset.range 8, (if n ∈ Finset.Ico (a j) (a j+2^j) then L j/2^j else 0) ≤ ∑ j ∈ Finset.range 8, L j := by
+  rw [Finset.sum_comm]
+  refine Finset.sum_le_sum fun j _ => ?_
+  rw [←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul]
+  have h₁ : ((I.filter fun n => n ∈ Finset.Ico (a j) (a j+2^j)).card:ℝ) ≤ 2^j := by
+    have : (I.filter fun n => n ∈ Finset.Ico (a j) (a j+2^j)).card ≤ (Finset.Ico (a j) (a j+2^j)).card :=
+      Finset.card_le_card fun n hn => (Finset.mem_filter.mp hn).2
+    rw [Int.card_Ico,add_sub_cancel_left] at this
+    have h : ((2:ℤ)^j).toNat = 2^j := by
+      rw [show (2:ℤ)^j = ((2^j:ℕ):ℤ) by push_cast;rfl];rfl
+    rw [h] at this
+    exact_mod_cast this
+  have h₂ := mul_le_mul_of_nonneg_right h₁ (show 0 ≤ L j/2^j from div_nonneg (hL j) (by positivity))
+  refine h₂.trans (le_of_eq ?_)
+  field_simp
+
+theorem group_mem (d : ℕ) (h : d < 255) : ∃ j ∈ Finset.range 8, 2^j ≤ d+1 ∧ d+1 < 2^j+2^j := by
+  have h0 : d+1 ≠ 0 := by omega
+  refine ⟨Nat.log 2 (d+1),Finset.mem_range.mpr ?_,Nat.pow_log_le_self 2 h0,?_⟩
+  · exact Nat.log_lt_of_lt_pow h0 (by norm_num;omega)
+  have := Nat.lt_pow_succ_log_self (b:=2) (by norm_num) (d+1)
+  rw [pow_succ] at this
+  omega
+
+theorem out_all {ρ ξ : Measure ℝ} [IsProbabilityMeasure ρ] [IsProbabilityMeasure ξ]
+    (h : Narrow ρ 0.0102) (k : Narrow ξ 0.0102) {R G m n₀ K : ℕ} {lo : ℤ} (hr : rangeA R G lo m n₀ K = true) {g : ℝ} (t : ℝ)
+    (hg : |g-(G:ℝ)/1000| ≤ (R:ℝ)/1000) {I : Finset ℤ} (hI : I.card ≤ 1401) (h14 : ∀ n ∈ I, |(n:ℝ)/50| ≤ 14 ∧ |g-n/50| ≤ 14) :
+    ∃ τ : ℤ → ℝ, (∀ n ∈ I, n ∉ span lo m → Four ρ ξ g t n (τ n)) ∧ (∀ J : Finset ℤ, ∑ n ∈ I \ J, τ n ≤ tauA (cX R G lo m) (cY R G lo) t) := by
+  obtain ⟨r₁,r₂,r₃,r₄,r₅,r₆,r₇,r₈,r₉⟩ := of_decide_eq_true hr
+  obtain ⟨c,hc⟩ : ∃ c, c = (lo+m).toNat := ⟨_,rfl⟩
+  obtain ⟨lp,hlp⟩ : ∃ c, c = lo.toNat := ⟨_,rfl⟩
+  obtain ⟨ln,hln⟩ : ∃ c, c = (-lo).toNat := ⟨_,rfl⟩
+  obtain ⟨s,hs⟩ : ∃ c, c = G+20*ln-20*lp := ⟨_,rfl⟩
+  have eX : cX R G lo m = tot8 (sm8 fun j => hiB R G c j) := by
+    unfold cX;rw [seqN_eq,za_eq];change tot8 (sm8 fun j => hiB R G (lo+m).toNat j) = _;rw [←hc]
+  have eY : cY R G lo = tot8 (sm8 fun j => loB R G lp ln s j) := by
+    unfold cY;simp only [seqN_eq]
+    change tot8 (sm8 fun j => loB R G lo.toNat (-lo).toNat (G+20*(-lo).toNat-20*lo.toNat) j) = _;rw [←hlp,←hln,←hs]
+  set M : ℝ := 340282366920938463463374607431768211456 with hM
+  set L : ℕ → ℝ := fun j => (loB R G lp ln s j:ℝ)/M*(1.01/838860800000000) with hL
+  set H : ℕ → ℝ := fun j => (hiB R G c j:ℝ)/M*(1.01/838860800000000) with hH
+  have L0 : ∀ j, 0 ≤ L j := fun j => by rw [hL];positivity
+  have H0 : ∀ j, 0 ≤ H j := fun j => by rw [hH];positivity
+  have ht := Real.exp_pos t
+  have t1 : ∀ n : ℤ, 0 ≤ ∑ j ∈ Finset.range 8, (if n ∈ Finset.Ico (lo+1-2^j-2^j) (lo+1-2^j) then L j/2^j else 0) := fun n =>
+    Finset.sum_nonneg fun j _ => by split_ifs;exact div_nonneg (L0 j) (by positivity);exact le_rfl
+  have t2 : ∀ n : ℤ, 0 ≤ exp t*∑ j ∈ Finset.range 8, (if n ∈ Finset.Ico ((c:ℤ)+2^j-1) ((c:ℤ)+2^j-1+2^j) then H j/2^j else 0) := fun n =>
+    mul_nonneg ht.le (Finset.sum_nonneg fun j _ => by split_ifs;exact div_nonneg (H0 j) (by positivity);exact le_rfl)
+  have t0 : 0 ≤ 9e-13*(exp t+1)/1401 := by positivity
+  refine ⟨majo lo c L H t,fun n hn hn' => ?_,fun J => ?_⟩
+  · obtain ⟨z14,y14⟩ := h14 n hn
+    by_cases hf : 11.8 ≤ |(n:ℝ)/50| ∨ 11.8 ≤ |g-n/50|
+    · exact Four.mono (far_term2 h k t z14 y14 hf) (by unfold majo;linarith only [t1 n,t2 n])
+    rw [not_or,not_le,not_le] at hf
+    obtain ⟨hz,hy⟩ := hf
+    rw [mem_span,not_and_or,not_le,not_lt] at hn'
+    have pw : ∀ j ∈ Finset.range 8, 2^j ≤ 128 := fun j hj =>
+      (Nat.pow_le_pow_right (by norm_num) (by have := Finset.mem_range.mp hj;omega : j ≤ 7)).trans (by norm_num)
+    have pz : ∀ j : ℕ, (2:ℤ)^j = ((2^j:ℕ):ℤ) := fun j => by push_cast;rfl
+    rcases hn' with hn'|hn'
+    · have hd : (lo-1-n).toNat < 255 := by
+        obtain ⟨g₁,g₂⟩ := abs_le.mp hg
+        obtain ⟨y₁,y₂⟩ := abs_lt.mp hy
+        have : (G:ℝ)-20*n < 11800+R := by linarith only [g₁,y₂]
+        have : (G:ℤ)-20*n < 11800+R := by exact_mod_cast this
+        omega
+      obtain ⟨j,hj,j₁,j₂⟩ := group_mem _ hd
+      have a₁ : lo+1-2^j-2^j ≤ n := by rw [pz];omega
+      have a₂ : n < lo+1-2^j := by rw [pz];omega
+      refine Four.mono (lo_term h k (lp:=lp) (ln:=ln) (s:=s) (j:=j) t hg (lo:=lo) (by omega) (by omega) (by omega) (by omega) a₁ a₂
+        ((pw j hj).trans (by norm_num)) hz hy) ?_
+      have : L j/2^j ≤ ∑ j ∈ Finset.range 8, (if n ∈ Finset.Ico (lo+1-2^j-2^j) (lo+1-2^j) then L j/2^j else 0) := by
+        refine le_trans (le_of_eq (ite_eq_left (Finset.mem_Ico.mpr ⟨a₁,a₂⟩)).symm)
+          (Finset.single_le_sum (f:=fun j => if n ∈ Finset.Ico (lo+1-2^j-2^j) (lo+1-2^j) then L j/2^j else 0) (fun j _ => ?_) hj)
+        split_ifs
+        · exact div_nonneg (L0 j) (by positivity)
+        exact le_rfl
+      unfold majo
+      have e : (loB R G lp ln s j:ℝ)/2^j/M*(1.01/838860800000000) = L j/2^j := by rw [hL];ring
+      rw [e]
+      linarith only [this,t0,t2 n]
+    have hd : (n-c).toNat < 255 := by
+      have : (n:ℝ) < 590 := by have := (abs_lt.mp hz).2;linarith only [this]
+      have : n < 590 := by exact_mod_cast this
+      omega
+    obtain ⟨j,hj,j₁,j₂⟩ := group_mem _ hd
+    have a₁ : (c:ℤ)+2^j-1 ≤ n := by rw [pz];omega
+    have a₂ : n < c+2^j-1+2^j := by rw [pz];omega
+    refine Four.mono (hi_term h k (c:=c) (j:=j) t hg a₁ a₂ (by have := pw j hj;omega) hz hy) ?_
+    have : H j/2^j ≤ ∑ j ∈ Finset.range 8, (if n ∈ Finset.Ico ((c:ℤ)+2^j-1) ((c:ℤ)+2^j-1+2^j) then H j/2^j else 0) := by
+      refine le_trans (le_of_eq (ite_eq_left (Finset.mem_Ico.mpr ⟨a₁,a₂⟩)).symm)
+        (Finset.single_le_sum (f:=fun j => if n ∈ Finset.Ico ((c:ℤ)+2^j-1) ((c:ℤ)+2^j-1+2^j) then H j/2^j else 0) (fun j _ => ?_) hj)
+      split_ifs
+      · exact div_nonneg (H0 j) (by positivity)
+      exact le_rfl
+    have this := mul_le_mul_of_nonneg_left this ht.le
+    unfold majo
+    have e : (hiB R G c j:ℝ)/2^j/M*(1.01/838860800000000) = H j/2^j := by rw [hH];ring
+    rw [e]
+    linarith only [this,t0,t1 n]
+  unfold majo
+  rw [Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const,nsmul_eq_mul]
+  have s₁ := group_sum (I \ J) (fun j => lo+1-2^j-2^j) L L0
+  simp only [sub_add_cancel] at s₁
+  have s₂ := mul_le_mul_of_nonneg_left (group_sum (I \ J) (fun j => (c:ℤ)+2^j-1) H H0) ht.le
+  have s₀ : ((I \ J).card:ℝ)*(9e-13*(exp t+1)/1401) ≤ 9e-13*(exp t+1) := by
+    have : ((I \ J).card:ℝ) ≤ 1401 := by exact_mod_cast (Finset.card_le_card Finset.sdiff_subset).trans hI
+    have := mul_le_mul_of_nonneg_right this t0
+    linarith only [this]
+  have eL : ∑ j ∈ Finset.range 8, L j = ((sm8 fun j => loB R G lp ln s j:ℕ):ℝ)/M*(1.01/838860800000000) := by
+    rw [sm8_eq,hL];push_cast;rw [Finset.sum_div,Finset.sum_mul]
+  have eH : ∑ j ∈ Finset.range 8, H j = ((sm8 fun j => hiB R G c j:ℕ):ℝ)/M*(1.01/838860800000000) := by
+    rw [sm8_eq,hH];push_cast;rw [Finset.sum_div,Finset.sum_mul]
+  rw [eL] at s₁
+  rw [eH] at s₂
+  have M0 : 0 < M := by rw [hM];norm_num
+  have q : ∀ x : ℕ, (x:ℝ)/M*(1.01/838860800000000)+9e-13 ≤ (tot8 x:ℝ)/M := by
+    intro x
+    rw [le_div_iff₀ M0]
+    refine le_trans (le_of_eq ?_) (tot8_ok x)
+    rw [←hM]
+    field_simp
+  have q₁ := q (sm8 fun j => loB R G lp ln s j)
+  have q₂ := mul_le_mul_of_nonneg_left (q (sm8 fun j => hiB R G c j)) ht.le
+  unfold tauA
+  rw [eX,eY,←hM]
+  linarith only [s₀,s₁,s₂,q₁,q₂]
+end Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rq
+end
+end
+
+/- Source module: R17ColCutS -/
+@[expose] public section
+
+/-! E.17, force columns: the test of a block with fewer ordinates proves its columns. -/
+open MeasureTheory ProbabilityTheory Set
+noncomputable section
+namespace Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rq
+open Parameters Reference Remote Trace Gain MatrixProof Adjacent Transfer Central Local TableBound
+open PacketEstimate Saving.Near Adjacent.OneSided Geo.OuterTrial.FineGate V13.Discrete
+open Rc
+open Real (exp)
+set_option maxHeartbeats 1000000
+set_option autoImplicit false
+set_option exponentiation.threshold 600
+
+/-- The four sums of a gap against the ordinates of the block, with the total `tauA` of the others. -/
+theorem sumsA {ρ ξ : Measure ℝ} [IsProbabilityMeasure ρ] [IsProbabilityMeasure ξ]
+    (hρ : Narrow ρ 0.0102) (hξ : Narrow ξ 0.0102) {R G m n₀ K : ℕ} {lo : ℤ} (hr : rangeA R G lo m n₀ K = true) {g : ℝ} (t : ℝ)
+    (hg : |g-(G:ℝ)/1000| ≤ (R:ℝ)/1000) :
+    |staticSum g t-front t*asum R G lo m t 1| ≤ front t*(asum R G lo m t 10+tauA (cX R G lo m) (cY R G lo) t) ∧
+    |leftSum ρ ξ g t-front t*mix (scaledMoment ρ 3) (scaledMoment ρ 4) (scaledMoment ρ 5)
+      (fun i => asum R G lo m t (if i = 3 then 0 else i+2))| ≤ front t*(asum R G lo m t 11+tauA (cX R G lo m) (cY R G lo) t) ∧
+    |rightSum ρ ξ g t-front t*mix (scaledMoment ξ 3) (scaledMoment ξ 4) (scaledMoment ξ 5)
+      (fun i => asum R G lo m t (i+6))| ≤ front t*(asum R G lo m t 12+tauA (cX R G lo m) (cY R G lo) t) ∧
+    chordAbs ρ ξ g t ≤ front t*(asum R G lo m t 13+tauA (cX R G lo m) (cY R G lo) t) := by
+  obtain ⟨r₁,r₂,r₃,r₄,r₅,r₆,r₇,r₈,r₉⟩ := of_decide_eq_true hr
+  have hF := front_pos t
+  have h14 : ∀ n ∈ indexList g, |(n:ℝ)/50| ≤ 14 ∧ |g-n/50| ≤ 14 := fun n hn => by
+    refine ⟨?_,(Finset.mem_filter.mp hn).2⟩
+    have h₁ := Finset.mem_Icc.mp (Finset.mem_filter.mp hn).1
+    have h₂ : (-700:ℝ) ≤ n := by exact_mod_cast h₁.1
+    have h₃ : (n:ℝ) ≤ 700 := by exact_mod_cast h₁.2
+    exact abs_le.mpr ⟨by linarith only [h₂],by linarith only [h₃]⟩
+  obtain ⟨τ,hτ,hT⟩ := out_all hρ hξ hr t hg (index_card g) h14
+  have hT := hT (span lo m)
+  set T := tauA (cX R G lo m) (cY R G lo) t
+  have hd : ∀ n : ℤ, |(g-n/50)-((G:ℝ)/1000-n/50)| ≤ (R:ℝ)/1000 := fun n => by
+    rw [show (g-n/50)-((G:ℝ)/1000-n/50) = g-(G:ℝ)/1000 by ring];exact hg
+  have hJ : span lo m ⊆ indexList g := by
+    intro n hn
+    obtain ⟨m₁,m₂⟩ := mem_span.mp hn
+    refine Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by omega,by omega⟩,?_⟩
+    obtain ⟨g₁,g₂⟩ := abs_le.mp hg
+    have a : (G:ℝ)-20*n+R ≤ 14000 := by exact_mod_cast (by omega : (G:ℤ)-20*n+R ≤ 14000)
+    have b : 20*(n:ℝ)-G+R ≤ 14000 := by exact_mod_cast (by omega : 20*(n:ℤ)-G+R ≤ 14000)
+    exact abs_le.mpr ⟨by linarith only [b,g₁],by linarith only [a,g₂]⟩
+  have fits : ∀ n ∈ span lo m, (siteZ R G n).Fits ((R:ℝ)/1000) (n/50) ((G:ℝ)/1000-n/50) := by
+    intro n hn
+    obtain ⟨m₁,m₂⟩ := mem_span.mp hn
+    have o := ordS_real (G:ℤ) n
+    rw [Int.cast_natCast] at o
+    rw [o]
+    refine site_fits (by unfold ordS;ring) ?_ ?_ ?_
+    · unfold dXz ordS
+      have : (2*((G:ℤ)-20*n).natAbs+R) ≤ 40000 := by omega
+      exact (Nat.mul_le_mul r₁ this).trans (by norm_num)
+    · exact cap_ok (by omega)
+    have hi : (ordS (G:ℤ) n).natAbs+R ≤ 11900 := by unfold ordS;omega
+    have hc := cap_ok (i:=((ordS (G:ℤ) n).natAbs+R)/20+1) (by omega)
+    intro x hx
+    refine hc x (hx.trans ?_)
+    rw [div_le_div_iff₀ (by norm_num) (by norm_num)]
+    exact_mod_cast (by omega : ((ordS (G:ℤ) n).natAbs+R)*50 ≤ (((ordS (G:ℤ) n).natAbs+R)/20+1)*1000)
+  have hin : ∀ n ∈ span lo m, (siteZ R G n).Holds ρ ξ (n/50) (g-n/50) t (exp t*E (n/50)) (E ((G:ℝ)/1000-n/50)) :=
+    fun n hn => fits n hn ρ ξ hρ hξ (g-n/50) t (hd n)
+  have s₁ : asum R G lo m t 1 = ∑ n ∈ span lo m, (one ((G:ℝ)/1000) t n+nul ((G:ℝ)/1000) t n)*(siteZ R G n).P := by
+    unfold asum
+    rw [Int.cast_natCast]
+    exact Finset.sum_congr rfl fun n _ => by rw [add_mul];rfl
+  refine ⟨?_,?_,?_,?_⟩
+  · rw [s₁]
+    have := split_sum2 hJ hF (fun n hn => (hin n hn).main) (fun n hn hn' => (hτ n hn hn').1) hT
+    exact this
+  · have := split_sum2 hJ hF (fun n hn => (hin n hn).left) (fun n hn hn' => (hτ n hn hn').2.1) hT
+    rw [←mix_sum] at this
+    have e : (fun i => ∑ n ∈ span lo m, (one ((G:ℝ)/1000) t n*(siteZ R G n).l₁ i+nul ((G:ℝ)/1000) t n*(siteZ R G n).l₀ i)) = _ := rfl
+    unfold asum
+    rw [Int.cast_natCast]
+    exact this
+  · have := split_sum2 hJ hF (fun n hn => (hin n hn).right) (fun n hn hn' => (hτ n hn hn').2.2.1) hT
+    rw [←mix_sum] at this
+    unfold asum
+    rw [Int.cast_natCast]
+    exact this
+  have h₁ := split_sum2 (c:=fun _ => 0) (f:=fun n => |chordPrice ρ ξ g t (n/50)|)
+    (e:=fun n => one ((G:ℝ)/1000) t n*(siteZ R G n).k₁+nul ((G:ℝ)/1000) t n*(siteZ R G n).k₀) hJ hF
+    (fun n hn => by
+      have := (hin n hn).cost
+      rw [show (n:ℝ)/50+(g-n/50) = g by ring] at this
+      rw [mul_zero,sub_zero,abs_abs]
+      exact this)
+    (fun n hn hn' => by
+      have := (hτ n hn hn').2.2.2
+      rw [show (n:ℝ)/50+(g-n/50) = g by ring] at this
+      rw [abs_abs]
+      exact this) hT
+  rw [Finset.sum_const_zero,mul_zero,sub_zero] at h₁
+  unfold asum
+  rw [Int.cast_natCast]
+  exact (le_abs_self _).trans h₁
+
+/-- Tail at a node, in units of an error slot. -/
+def tailA (X Y e : ℕ) : ℕ :=
+  Nat.mul (Nat.add (Nat.succ (Nat.shiftRight (Nat.mul (Nat.add e 268435456) X) 128)) Y) 19807040628566084398805417984
+theorem tailA_ok {X Y e : ℕ} {t : ℝ}
+    (he : |(e:ℝ)-340282366920938463463374607431768211456*exp t| ≤ 268435456) : qE*tauA X Y t ≤ tailA X Y e := by
+  obtain ⟨h₁,_⟩ := abs_le.mp he
+  have h : (((e+268435456)*X:ℕ):ℝ)/340282366920938463463374607431768211456 ≤ (((((e+268435456)*X) >>> 128:ℕ):ℕ):ℝ)+1 := by
+    rw [div_le_iff₀ (by norm_num),Nat.shiftRight_eq_div_pow]
+    have := (Nat.lt_div_mul_add (a:=(e+268435456)*X) (b:=2^128) (by positivity)).le
+    have h : (((e+268435456)*X:ℕ):ℝ) ≤ (((e+268435456)*X/2^128*2^128+2^128:ℕ):ℝ) := by exact_mod_cast this
+    push_cast at h ⊢
+    linarith only [h]
+  have hX : (0:ℝ) ≤ X := Nat.cast_nonneg _
+  have h₂ : exp t*X ≤ (((e+268435456)*X:ℕ):ℝ)/340282366920938463463374607431768211456 := by
+    rw [le_div_iff₀ (by norm_num)]
+    push_cast
+    have := mul_le_mul_of_nonneg_right (show exp t*340282366920938463463374607431768211456 ≤ (e:ℝ)+268435456 by linarith only [h₁]) hX
+    linarith only [this]
+  have q : qE = 340282366920938463463374607431768211456*19807040628566084398805417984 := by unfold qE;rw [T70_real];norm_num
+  change _ ≤ (((((e+268435456)*X) >>> 128+1+Y)*19807040628566084398805417984:ℕ):ℝ)
+  rw [q]
+  unfold tauA
+  push_cast at h h₂ ⊢
+  linarith only [h,h₂]
+
+/-- The rows give the cells of the block. -/
+theorem rows_ok {R G : ℕ} {lo : ℤ} {a b : ℕ} {κ : Pk → Bool} {κ' : Cells → Bool} (hκ : ∀ l, κ l = κ' l.un)
+    (h : (rowOJ R G (Int.toNat (za lo (Int.ofNat (Nat.add (Nat.mul 8 a) b)))) (Int.toNat (Int.neg (za lo (Int.ofNat (Nat.add (Nat.mul 8 a) b))))) (Nat.mul 8 a) b Pk.nil
+      fun l => rowPJ R G (Int.toNat (za lo (Int.ofNat (Nat.add (Nat.mul 8 a) b)))) (Int.toNat (Int.neg (za lo (Int.ofNat (Nat.add (Nat.mul 8 a) b))))) a l κ) = true) :
+    (∀ i < 8*a+b, ∀ x, InRange (slotZS R G (lo+(i:ℕ)) x)) ∧ κ' (cellsOf R G (8*a+b) lo .nil) = true := by
+  rw [rowOJ_eq,rowPJ_eq] at h
+  have h := (rowO_eq (fun l => rowP_eq (k' := κ') hκ a l) b Pk.nil).symm.trans h
+  set m := 8*a+b with hm
+  change rowN R G (Int.toNat (za lo (Int.ofNat m))) (Int.toNat (Int.neg (za lo (Int.ofNat m)))) m .nil κ' = true at h
+  have h0 : Int.toNat (za lo (Int.ofNat m)) = 0 ∨ Int.toNat (Int.neg (za lo (Int.ofNat m))) = 0 := by
+    change _ ∨ Int.toNat (-(za lo (Int.ofNat m))) = 0;omega
+  obtain ⟨r,h⟩ := rowN_ok h0 m _ _ h
+  have e : ((Int.toNat (za lo (Int.ofNat m)):ℕ):ℤ)-((Int.toNat (Int.neg (za lo (Int.ofNat m))):ℕ):ℤ)-(m:ℤ) = lo := by
+    change ((Int.toNat (za lo (Int.ofNat m)):ℕ):ℤ)-((Int.toNat (-(za lo (Int.ofNat m))):ℕ):ℤ)-(m:ℤ) = lo
+    rw [za_eq,Int.ofNat_eq_natCast]
+    omega
+  rw [e] at r h
+  exact ⟨r,h⟩
+
+theorem sites_ok {R G m n₀ k : ℕ} {lo : ℤ} (hr : rangeA R G lo m n₀ k = true) :
+    (∀ i < m, (lo+(i:ℕ)).natAbs ≤ 800 ∧ (ordS G (lo+(i:ℕ))).natAbs ≤ 16000) ∧
+    ∀ i < m, gau (ordS G (lo+(i:ℕ))).natAbs ≤ 2^129 := by
+  obtain ⟨r₁,r₂,r₃,r₄,r₅,r₆,r₇,r₈,r₉⟩ := of_decide_eq_true hr
+  have hZ : ∀ i < m, (lo+(i:ℕ)).natAbs ≤ 800 ∧ (ordS G (lo+(i:ℕ))).natAbs ≤ 16000 := by
+    intro i hi
+    unfold ordS
+    constructor <;> omega
+  refine ⟨hZ,fun i hi => ?_⟩
+  have a := (gau_bounds (hZ i hi).2).2
+  have b := E_le_one (((ordS G (lo+(i:ℕ))).natAbs:ℝ)/1000)
+  have : (gau (ordS G (lo+(i:ℕ))).natAbs:ℝ) ≤ ((2^129:ℕ):ℝ) := by
+    rw [show ((2^129:ℕ):ℝ) = 680564733841876926926749214863536422912 by norm_num]
+    linarith only [a,b]
+  exact_mod_cast this
+
+/-- What the finishing test of a node has to give. -/
+def Fin4 (V : ℕ) (A : ℕ → ℝ) (F τ : ℝ) : Prop :=
+  (rd (claim V 0) ≤ F*(A 1-(A 10+τ)) ∧ F*(A 1+(A 10+τ)) ≤ rd (claim V 1)) ∧
+    F*(A 13+τ) ≤ rd (claim V 6) ∧
+    (∀ {a b c : ℝ}, Mom a b c → rd (claim V 2) ≤ F*(a*0+mix a b c (fun i => A (if i = 3 then 0 else i+2))-(A 11+τ)) ∧
+      F*(a*0+mix a b c (fun i => A (if i = 3 then 0 else i+2))+(A 11+τ)) ≤ rd (claim V 3)) ∧
+    (∀ {a b c : ℝ}, Mom a b c → rd (claim V 4) ≤ F*(mix a b c (fun i => A (i+6))-(A 12+τ)) ∧
+      F*(mix a b c (fun i => A (i+6))+(A 12+τ)) ≤ rd (claim V 5))
+
+theorem col_of {R G m n₀ k V : ℕ} {lo : ℤ} (hr : rangeA R G lo m n₀ k = true) {i : ℕ}
+    (h : Fin4 (colV V i) (asum R G lo m (tn (n₀+i))) (front (tn (n₀+i))) (tauA (cX R G lo m) (cY R G lo) (tn (n₀+i)))) :
+    ColOK (gapOf R G) (n₀+i) (colOf V i) := by
+  intro ρ ξ _ _ hρ hξ g hg
+  have hg' : |g-(G:ℝ)/1000| ≤ (R:ℝ)/1000 := by
+    obtain ⟨g₁,g₂⟩ := hg
+    change rd (((G:ℤ)-R)*2097152) ≤ g at g₁
+    change g ≤ rd (((G:ℤ)+R)*2097152) at g₂
+    unfold rd at g₁ g₂
+    push_cast at g₁ g₂ ⊢
+    exact abs_le.mpr ⟨by linarith only [g₁],by linarith only [g₂]⟩
+  obtain ⟨b₁,b₂,b₃,b₄⟩ := sumsA hρ hξ hr (tn (n₀+i)) hg'
+  obtain ⟨⟨c₀,c₁⟩,c₆,cL,cR⟩ := h
+  obtain ⟨l₁,l₂⟩ := cL (moments hρ)
+  obtain ⟨q₁,q₂⟩ := cR (moments hξ)
+  rw [mul_zero,zero_add] at l₁ l₂
+  exact ⟨box_in b₁ c₀ c₁,box_in b₂ l₁ l₂,box_in b₃ q₁ q₂,b₄.trans c₆⟩
+
+/-! ### The test with every node computed -/
+def nodesA (l : Pk) (n₀ V X Y k : ℕ) : Bool :=
+  Nat.rec (motive := fun _ => Bool) true (fun i r =>
+    cond (seqN (nodE (Nat.add n₀ i)) fun N => seqN (Nat.land N M160) fun e =>
+      finF (tailA X Y e) (Nat.mul 2097152000 (Nat.land (Nat.shiftRight N 160) M64))
+        (Nat.mul 2097152000 (Nat.land (Nat.shiftRight N 224) M64)) (Nat.land (Nat.shiftRight V (Nat.mul 336 i)) M336) (foldP e l)) r false) k
+def pieceA (R G : ℕ) (lo : ℤ) (a b n₀ V k : ℕ) : Bool :=
+  cond (rangeA R G lo (Nat.add (Nat.mul 8 a) b) n₀ k)
+    (seqN (cX R G lo (Nat.add (Nat.mul 8 a) b)) fun X => seqN (cY R G lo) fun Y =>
+     rowOJ R G (Int.toNat (za lo (Int.ofNat (Nat.add (Nat.mul 8 a) b)))) (Int.toNat (Int.neg (za lo (Int.ofNat (Nat.add (Nat.mul 8 a) b))))) (Nat.mul 8 a) b Pk.nil
+      fun l => rowPJ R G (Int.toNat (za lo (Int.ofNat (Nat.add (Nat.mul 8 a) b)))) (Int.toNat (Int.neg (za lo (Int.ofNat (Nat.add (Nat.mul 8 a) b))))) a l
+        fun l => nodesA l n₀ V X Y k) false
+
+def nodesC (l : Cells) (n₀ V X Y k : ℕ) : Bool :=
+  Nat.rec (motive := fun _ => Bool) true (fun i r =>
+    cond (seqN (nodE (Nat.add n₀ i)) fun N => seqN (Nat.land N M160) fun e =>
+      finF (tailA X Y e) (Nat.mul 2097152000 (Nat.land (Nat.shiftRight N 160) M64))
+        (Nat.mul 2097152000 (Nat.land (Nat.shiftRight N 224) M64)) (Nat.land (Nat.shiftRight V (Nat.mul 336 i)) M336) (foldN e l)) r false) k
+theorem nodesA_eq (l : Pk) (n₀ V X Y k : ℕ) : nodesA l n₀ V X Y k = nodesC l.un n₀ V X Y k := by
+  unfold nodesA nodesC
+  simp only [foldP_eq]
+theorem nodesC_ok {l : Cells} {n₀ V X Y : ℕ} : ∀ {k : ℕ}, nodesC l n₀ V X Y k = true → ∀ i < k,
+    finF (tailA X Y (nodX (n₀+i))) (2097152000*nodL (n₀+i)) (2097152000*nodH (n₀+i)) (colV V i) (tot (nodX (n₀+i)) l) = true
+  | 0,_,i,hi => absurd hi (Nat.not_lt_zero _)
+  | k+1,h,i,hi => by
+    have h' : cond (seqN (nodE (Nat.add n₀ k)) fun N => seqN (Nat.land N M160) fun e =>
+      finF (tailA X Y e) (Nat.mul 2097152000 (Nat.land (Nat.shiftRight N 160) M64))
+        (Nat.mul 2097152000 (Nat.land (Nat.shiftRight N 224) M64)) (Nat.land (Nat.shiftRight V (Nat.mul 336 k)) M336) (foldN e l)) (nodesC l n₀ V X Y k) false = true := h
+    obtain ⟨h₁,h₂⟩ := cond_true h'
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h₃|rfl
+    · exact nodesC_ok h₂ i h₃
+    simp only [seqN_eq,foldN_eq] at h₁
+    exact h₁
+
+theorem BOK.cut {R G : ℕ} {lo : ℤ} {a b n₀ V k : ℕ} (h : pieceA R G lo a b n₀ V k = true) : BOK R G n₀ V k := by
+  unfold pieceA at h
+  obtain ⟨hr,h⟩ := cond_true h
+  simp only [seqN_eq] at h
+  obtain ⟨hs,h⟩ := rows_ok (κ':=fun c => nodesC c n₀ V (cX R G lo (8*a+b)) (cY R G lo) k) (fun l => nodesA_eq l n₀ V _ _ k) h
+  change rangeA R G lo (8*a+b) n₀ k = true at hr
+  obtain ⟨hZ,hq⟩ := sites_ok hr
+  have r₂ := (of_decide_eq_true hr).2.1
+  have r₃ := (of_decide_eq_true hr).2.2.1
+  intro i hi
+  refine col_of hr ?_
+  have hn : n₀+i < 180 := by omega
+  have he := nodX_ok hn
+  have hD : Digits (tot (nodX (n₀+i)) (cellsOf R G (8*a+b) lo .nil)) (asum R G lo (8*a+b) (tn (n₀+i))) := by
+    refine ⟨fun j hj => ?_⟩
+    rw [digits r₂ hs hq hj,digits r₂ hs hq (by norm_num : 5 < 14),EPS_real]
+    exact digit_real r₂ (exp_node hn) he hs hZ hj
+  obtain ⟨f₁,f₂⟩ := nodF_ok hn
+  exact finF_ok hD (nodesC_ok h i hi) (tailA_ok he) (front_pos _) f₁ f₂
+end Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rq
+end
+end
+
+/- Source module: R17ColDes -/
+@[expose] public section
+
+/-! E.17, force columns: tables of interpolation coefficients and their exact test. -/
+noncomputable section
+namespace Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rq
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+set_option exponentiation.threshold 600
+
+/-- Interpolation nodes `X`, poles `-P`, packed coefficients of all targets (384 bits each, field 0 is the offset). -/
+inductive Dz
+  | nil
+  | cons (X P A B : ℕ) (t : Dz)
+def Dz.len : Dz → ℕ | .nil => 0 | .cons _ _ _ _ t => t.len+1
+def Dz.X : Dz → ℕ → ℕ | .nil,_ => 1 | .cons x _ _ _ _,0 => x | .cons _ _ _ _ t,l+1 => t.X l
+def Dz.P : Dz → ℕ → ℕ | .nil,_ => 1 | .cons _ x _ _ _,0 => x | .cons _ _ _ _ t,l+1 => t.P l
+def Dz.A : Dz → ℕ → ℕ | .nil,_ => 0 | .cons _ _ x _ _,0 => x | .cons _ _ _ _ t,l+1 => t.A l
+def Dz.B : Dz → ℕ → ℕ | .nil,_ => 0 | .cons _ _ _ x _,0 => x | .cons _ _ _ _ t,l+1 => t.B l
+
+/-- Products over the nodes. -/
+def prN (f : ℕ → ℕ → ℕ) (D : Dz) : ℕ := Dz.rec (motive := fun _ => ℕ) 1 (fun X P _ _ _ ih => Nat.mul ih (f X P)) D
+def prZ (f : ℕ → ℕ → ℤ) (D : Dz) : ℤ :=
+  Dz.rec (motive := fun _ => ℤ) (Int.ofNat 1) (fun X P _ _ _ ih => seqZ ih fun p => seqZ (f X P) fun y => zm p y) D
+theorem prN_eq (f : ℕ → ℕ → ℕ) : ∀ D : Dz, prN f D = ∏ l ∈ Finset.range D.len, f (D.X l) (D.P l)
+  | .nil => rfl
+  | .cons X P A B t => by
+    rw [Dz.len,Finset.prod_range_succ']
+    exact congrArg (·*f X P) (prN_eq f t)
+theorem prZ_eq (f : ℕ → ℕ → ℤ) : ∀ D : Dz, prZ f D = ∏ l ∈ Finset.range D.len, f (D.X l) (D.P l)
+  | .nil => rfl
+  | .cons X P A B t => by
+    rw [Dz.len,Finset.prod_range_succ']
+    have h : prZ f (.cons X P A B t) = seqZ (prZ f t) fun p => seqZ (f X P) fun y => zm p y := rfl
+    rw [h]
+    simp only [seqZ_eq,zm_eq]
+    exact congrArg (·*f X P) (prZ_eq f t)
+
+/-- Nodes with the two products of their coefficients. -/
+inductive Ez
+  | nil
+  | cons (X : ℕ) (n d : ℤ) (A B : ℕ) (t : Ez)
+def ezP (n d : ℕ → ℤ) (D : Dz) : Ez := Dz.rec (motive := fun _ => Ez) .nil (fun X _ A B _ ih => .cons X (n X) (d X) A B ih) D
+def ezK (n d : ℕ → ℤ) (D : Dz) : (Ez → Bool) → Bool :=
+  Dz.rec (motive := fun _ => (Ez → Bool) → Bool) (fun k => k .nil)
+    (fun X _ A B _ ih k => ih fun e => seqZ (n X) fun n => seqZ (d X) fun d => k (.cons X n d A B e)) D
+theorem ezK_eq (n d : ℕ → ℤ) : ∀ (D : Dz) (k : Ez → Bool), ezK n d D k = k (ezP n d D)
+  | .nil,_ => rfl
+  | .cons X P A B t,k => by
+    have h : ezK n d (.cons X P A B t) k = ezK n d t fun e => seqZ (n X) fun n => seqZ (d X) fun d => k (.cons X n d A B e) := rfl
+    rw [h,ezK_eq n d t]
+    simp only [seqZ_eq]
+    rfl
+def smZ (f : ℕ → ℤ → ℤ → ℕ → ℕ → ℤ) (e : Ez) : ℤ :=
+  Ez.rec (motive := fun _ => ℤ) (Int.ofNat 0) (fun X n d A B _ ih => seqZ ih fun p => seqZ (f X n d A B) fun y => za p y) e
+def smN (f : ℕ → ℤ → ℤ → ℕ → ℕ → ℕ) (e : Ez) : ℕ :=
+  Ez.rec (motive := fun _ => ℕ) 0 (fun X n d A B _ ih => Nat.add ih (f X n d A B)) e
+def alE (f : ℕ → ℤ → ℤ → ℕ → ℕ → Bool) (e : Ez) : Bool :=
+  Ez.rec (motive := fun _ => Bool) true (fun X n d A B _ ih => cond (f X n d A B) ih false) e
+theorem smZ_eq (f : ℕ → ℤ → ℤ → ℕ → ℕ → ℤ) (n d : ℕ → ℤ) : ∀ D : Dz,
+    smZ f (ezP n d D) = ∑ l ∈ Finset.range D.len, f (D.X l) (n (D.X l)) (d (D.X l)) (D.A l) (D.B l)
+  | .nil => rfl
+  | .cons X P A B t => by
+    rw [Dz.len,Finset.sum_range_succ']
+    have h : smZ f (ezP n d (.cons X P A B t)) = seqZ (smZ f (ezP n d t)) fun p => seqZ (f X (n X) (d X) A B) fun y => za p y := rfl
+    rw [h]
+    simp only [seqZ_eq,za_eq]
+    exact congrArg (·+f X (n X) (d X) A B) (smZ_eq f n d t)
+theorem smN_eq (f : ℕ → ℤ → ℤ → ℕ → ℕ → ℕ) (n d : ℕ → ℤ) : ∀ D : Dz,
+    smN f (ezP n d D) = ∑ l ∈ Finset.range D.len, f (D.X l) (n (D.X l)) (d (D.X l)) (D.A l) (D.B l)
+  | .nil => rfl
+  | .cons X P A B t => by
+    rw [Dz.len,Finset.sum_range_succ']
+    exact congrArg (·+f X (n X) (d X) A B) (smN_eq f n d t)
+theorem alE_ok (f : ℕ → ℤ → ℤ → ℕ → ℕ → Bool) (n d : ℕ → ℤ) : ∀ D : Dz, alE f (ezP n d D) = true →
+    ∀ l < D.len, f (D.X l) (n (D.X l)) (d (D.X l)) (D.A l) (D.B l) = true
+  | .nil,_,l,hl => absurd hl (Nat.not_lt_zero _)
+  | .cons X P A B t,h,l,hl => by
+    obtain ⟨h₁,h₂⟩ := cond_true (show cond (f X (n X) (d X) A B) (alE f (ezP n d t)) false = true from h)
+    cases l with
+    | zero => exact h₁
+    | succ l => exact alE_ok f n d t h₂ l (Nat.lt_of_succ_lt_succ hl)
+
+/-- All entries fulfil `f`. -/
+def alD (f : ℕ → ℕ → ℕ → ℕ → Bool) (D : Dz) : Bool :=
+  Dz.rec (motive := fun _ => Bool) true (fun X P A B _ ih => cond (f X P A B) ih false) D
+theorem alD_ok (f : ℕ → ℕ → ℕ → ℕ → Bool) : ∀ D : Dz, alD f D = true → ∀ l < D.len, f (D.X l) (D.P l) (D.A l) (D.B l) = true
+  | .nil,_,l,hl => absurd hl (Nat.not_lt_zero _)
+  | .cons X P A B t,h,l,hl => by
+    obtain ⟨h₁,h₂⟩ := cond_true (show cond (f X P A B) (alD f t) false = true from h)
+    cases l with
+    | zero => exact h₁
+    | succ l => exact alD_ok f t h₂ l (Nat.lt_of_succ_lt_succ hl)
+def decD (D : Dz) : Bool :=
+  Dz.rec (motive := fun _ => Bool) true (fun X _ _ _ t ih => cond (alD (fun x _ _ _ => Nat.ble (Nat.succ x) X) t) ih false) D
+theorem decD_ok : ∀ D : Dz, decD D = true → ∀ i < D.len, ∀ j < i, D.X i < D.X j
+  | .nil,_,l,hl => absurd hl (Nat.not_lt_zero _)
+  | .cons X P A B t,h,i,hi => by
+    obtain ⟨h₁,h₂⟩ := cond_true (show cond (alD (fun x _ _ _ => Nat.ble (Nat.succ x) X) t) (decD t) false = true from h)
+    intro j hj
+    cases i with
+    | zero => omega
+    | succ i =>
+      have hi : i < t.len := Nat.lt_of_succ_lt_succ hi
+      cases j with
+      | zero => exact Nat.le_of_ble_eq_true (alD_ok _ t h₁ i hi)
+      | succ j => exact decD_ok t h₂ i hi j (Nat.lt_of_succ_lt_succ hj)
+theorem Dz.X_pos : ∀ D : Dz, alD (fun X P _ _ => cond (Nat.ble 1 X) (Nat.ble 1 P) false) D = true → ∀ l, 0 < D.X l ∧ 0 < D.P l
+  | .nil,_,_ => ⟨Nat.one_pos,Nat.one_pos⟩
+  | .cons X P A B t,h,l => by
+    obtain ⟨h₁,h₂⟩ := cond_true (show cond (cond (Nat.ble 1 X) (Nat.ble 1 P) false) (alD (fun X P _ _ => cond (Nat.ble 1 X) (Nat.ble 1 P) false) t) false = true from h)
+    obtain ⟨a,b⟩ := cond_true h₁
+    cases l with
+    | zero => exact ⟨Nat.le_of_ble_eq_true a,Nat.le_of_ble_eq_true b⟩
+    | succ l => exact Dz.X_pos t h₂ l
+
+/-! ### Closed forms -/
+theorem hP_eq (x ρ : ℕ → ℝ) (t : ℝ) : ∀ M, hP x ρ t M = (∏ m ∈ Finset.range M, (t-x m))/∏ m ∈ Finset.range M, (t+ρ m)
+  | 0 => by simp [hP]
+  | M+1 => by rw [hP,hP_eq x ρ t M,Finset.prod_range_succ,Finset.prod_range_succ,div_mul_div_comm]
+theorem gP_eq (x ρ : ℕ → ℝ) (t : ℝ) : ∀ M, gP x ρ t M = (∏ m ∈ Finset.range M, (t-ρ m))/∏ m ∈ Finset.range M, (t+x m)
+  | 0 => by simp [gP]
+  | M+1 => by rw [gP,gP_eq x ρ t M,Finset.prod_range_succ,Finset.prod_range_succ,div_mul_div_comm]
+theorem cP_eq (x ρ : ℕ → ℝ) (l : ℕ) : ∀ M, l < M → cP x ρ l M =
+    (∏ m ∈ Finset.range M, (x l+ρ m))/(x l*∏ m ∈ Finset.range M, (if m = l then 1 else x l-x m))
+  | 0,h => absurd h (Nat.not_lt_zero _)
+  | M+1,h => by
+    rw [cP,Finset.prod_range_succ,Finset.prod_range_succ]
+    by_cases hl : l < M
+    · rw [if_pos hl,cP_eq x ρ l M hl,if_neg (by omega : ¬ M = l),div_mul_div_comm,mul_assoc]
+    obtain rfl : l = M := by omega
+    rw [if_neg hl,if_pos rfl,hP_eq,mul_one]
+    have : ∏ m ∈ Finset.range l, (if m = l then 1 else x l-x m) = ∏ m ∈ Finset.range l, (x l-x m) :=
+      Finset.prod_congr rfl fun m hm => if_neg (Finset.mem_range.mp hm).ne
+    rw [this,mul_div_assoc',div_div_eq_mul_div]
+    rw [mul_comm (x l+ρ l)]
+
+theorem fl_ok (n d : ℤ) (h : d ≠ 0) : |(n:ℝ)/d-((Int.ediv n d:ℤ):ℝ)| ≤ 1 := by
+  have h₁ := Int.emod_add_mul_ediv n d
+  have h₂ := Int.emod_nonneg n h
+  have h₃ := Int.emod_lt_abs n h
+  have hd : (d:ℝ) ≠ 0 := by exact_mod_cast h
+  have e : (n:ℝ)/d-((Int.ediv n d:ℤ):ℝ) = ((n%d:ℤ):ℝ)/d := by
+    have : (n:ℝ) = ((n%d:ℤ):ℝ)+(d:ℝ)*((Int.ediv n d:ℤ):ℝ) := by exact_mod_cast h₁.symm
+    rw [this]
+    field_simp
+    ring
+  rw [e,abs_div,div_le_one (abs_pos.mpr hd)]
+  rw [abs_of_nonneg (by exact_mod_cast h₂)]
+  exact_mod_cast h₃.le
+end Wits.Gaussian.V14.Inward.Reach.Joint.CutData.Sweep.Light.Col.Rq
+end
+end

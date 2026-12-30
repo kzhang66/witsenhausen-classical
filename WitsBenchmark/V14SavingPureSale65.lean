@@ -1,0 +1,421 @@
+/- Lean 4.36. Condensed Section 6 proofs. AI-assisted. -/
+module
+import WitsBenchmark.V14Names
+public import WitsBenchmark.V14SavingPureCheck15
+
+
+public import WitsBenchmark.V14SavingTaxDef
+
+/- Source module: BKnown -/
+@[expose] public section
+
+set_option autoImplicit false
+set_option maxRecDepth 20000
+/-! Fast test for `known` of V14SavingPureCheckKnown: the table `registered` (a match on 74 numerals, 28 ms a call in the kernel) is read from one packed word. -/
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc.Fast
+open Wits.Gaussian.V14.Saving.Hard Wits.Gaussian.V14.Saving.Hard.Price Wits.Gaussian.V14.Saving.Hard.Price.Acc
+def regT : Nat := 0x14163e13163e12163e15183c16173c15173c14173c16163c15163c14163c13163c12163c17183a16183a15183a18173a17173a16173a15173a14173a1a163a19163a18163a17163a16163a15163a14163a13163a1918381818381718381618381b17381a17381917381817381717381617381517381c16381b16381a16381916381816381716381616381516381416381f18371c17371b17371a17371917371817371717371c16371b16371a16371916371816371716371616371516371f18361c17361b17361a17361c16361b16361a16361916361816361b16351a1635
+def r1 (k : Nat) : Nat := Nat.land (Nat.shiftRight regT (Nat.mul 24 k)) 255
+def r2 (k : Nat) : Nat := Nat.land (Nat.shiftRight regT (Nat.add (Nat.mul 24 k) 8)) 255
+def r3 (k : Nat) : Nat := Nat.land (Nat.shiftRight regT (Nat.add (Nat.mul 24 k) 16)) 255
+theorem reg_tab : ∀ k : Fin 74, registered k.val = (r1 k.val, r2 k.val, r3 k.val) := by decide +kernel
+noncomputable section
+def both (a b : Bool) : Bool := Bool.rec false b a
+def itemF (k u ch : Nat) : Bool :=
+  both (Nat.ble (Nat.succ k) 74) (both (Nat.beq (r1 k) (gap u)) (both (Nat.beq (r2 k) (V u)) (Nat.beq (r3 k) ch)))
+def knownF (n : Nat) : Bool := itemF (atRow n) (row n) (choice n)
+end
+theorem both_iff {a b : Bool} : both a b = true ↔ a = true ∧ b = true := by cases a <;> cases b <;> simp [both]
+theorem ble_iff {a b : Nat} : Nat.ble a b = true ↔ a ≤ b := by rw [Nat.ble_eq]
+theorem beq_iff {a b : Nat} : Nat.beq a b = true ↔ a = b := by rw [Nat.beq_eq]
+theorem known_of {n : Nat} (h : knownF n = true) : known n = true := by
+  unfold knownF itemF at h
+  simp only [both_iff, ble_iff, beq_iff] at h
+  obtain ⟨a, b, c, d⟩ := h
+  unfold known
+  apply decide_eq_true
+  refine ⟨by omega, ?_⟩
+  rw [reg_tab ⟨atRow n, by omega⟩]
+  (try dsimp only)
+  rw [b, c, d]
+theorem all_of {f g : Nat → Bool} (hfg : ∀ i, f i = true → g i = true) : ∀ n, inspectAll f n = true → inspectAll g n = true
+  | 0, _ => rfl
+  | n+1, h => by
+    unfold inspectAll at h ⊢
+    rw [Bool.and_eq_true] at h ⊢
+    exact ⟨hfg _ h.1, all_of hfg n h.2⟩
+theorem knowns_of {m n : Nat} (h : inspectAll (fun i => knownF (m+i)) n = true) : inspectAll (fun i => known (m+i)) n = true :=
+  all_of (fun _ => known_of) n h
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc.Fast
+end
+
+/- Source module: V14SavingPureCheckKnown00_F -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem known_through256 : ∀ i < 256, known i = true := known_add (n:=256) start_known (Fast.knowns_of (by decide +kernel))
+theorem known_through512 : ∀ i < 512, known i = true := known_add (n:=256) known_through256 (Fast.knowns_of (by decide +kernel))
+theorem known_through768 : ∀ i < 768, known i = true := known_add (n:=256) known_through512 (Fast.knowns_of (by decide +kernel))
+theorem known_through1024 : ∀ i < 1024, known i = true := known_add (n:=256) known_through768 (Fast.knowns_of (by decide +kernel))
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureCheckKnown01_F -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem known_through1280 : ∀ i < 1280, known i = true := known_add (n:=256) known_through1024 (Fast.knowns_of (by decide +kernel))
+theorem known_through1536 : ∀ i < 1536, known i = true := known_add (n:=256) known_through1280 (Fast.knowns_of (by decide +kernel))
+theorem known_through1792 : ∀ i < 1792, known i = true := known_add (n:=256) known_through1536 (Fast.knowns_of (by decide +kernel))
+theorem known_through2048 : ∀ i < 2048, known i = true := known_add (n:=256) known_through1792 (Fast.knowns_of (by decide +kernel))
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureCheckKnown02_F -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem known_through2304 : ∀ i < 2304, known i = true := known_add (n:=256) known_through2048 (Fast.knowns_of (by decide +kernel))
+theorem known_through2560 : ∀ i < 2560, known i = true := known_add (n:=256) known_through2304 (Fast.knowns_of (by decide +kernel))
+theorem known_through2816 : ∀ i < 2816, known i = true := known_add (n:=256) known_through2560 (Fast.knowns_of (by decide +kernel))
+theorem known_through3072 : ∀ i < 3072, known i = true := known_add (n:=256) known_through2816 (Fast.knowns_of (by decide +kernel))
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureCheckKnown03_F -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem known_through3328 : ∀ i < 3328, known i = true := known_add (n:=256) known_through3072 (Fast.knowns_of (by decide +kernel))
+theorem known_through3584 : ∀ i < 3584, known i = true := known_add (n:=256) known_through3328 (Fast.knowns_of (by decide +kernel))
+theorem known_through3840 : ∀ i < 3840, known i = true := known_add (n:=256) known_through3584 (Fast.knowns_of (by decide +kernel))
+theorem known_through4096 : ∀ i < 4096, known i = true := known_add (n:=256) known_through3840 (Fast.knowns_of (by decide +kernel))
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureCheckKnown04_F -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem known_through4352 : ∀ i < 4352, known i = true := known_add (n:=256) known_through4096 (Fast.knowns_of (by decide +kernel))
+theorem known_through4608 : ∀ i < 4608, known i = true := known_add (n:=256) known_through4352 (Fast.knowns_of (by decide +kernel))
+theorem known_through4864 : ∀ i < 4864, known i = true := known_add (n:=256) known_through4608 (Fast.knowns_of (by decide +kernel))
+theorem known_through5120 : ∀ i < 5120, known i = true := known_add (n:=256) known_through4864 (Fast.knowns_of (by decide +kernel))
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureCheckKnown05_F -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem known_through5376 : ∀ i < 5376, known i = true := known_add (n:=256) known_through5120 (Fast.knowns_of (by decide +kernel))
+theorem known_through5632 : ∀ i < 5632, known i = true := known_add (n:=256) known_through5376 (Fast.knowns_of (by decide +kernel))
+theorem known_through5888 : ∀ i < 5888, known i = true := known_add (n:=256) known_through5632 (Fast.knowns_of (by decide +kernel))
+theorem known_through6144 : ∀ i < 6144, known i = true := known_add (n:=256) known_through5888 (Fast.knowns_of (by decide +kernel))
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureCheckKnown06_F -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem known_through6400 : ∀ i < 6400, known i = true := known_add (n:=256) known_through6144 (Fast.knowns_of (by decide +kernel))
+theorem known_through6656 : ∀ i < 6656, known i = true := known_add (n:=256) known_through6400 (Fast.knowns_of (by decide +kernel))
+theorem known_through6912 : ∀ i < 6912, known i = true := known_add (n:=256) known_through6656 (Fast.knowns_of (by decide +kernel))
+theorem known_through7168 : ∀ i < 7168, known i = true := known_add (n:=256) known_through6912 (Fast.knowns_of (by decide +kernel))
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureCheckKnown07_F -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem known_through7424 : ∀ i < 7424, known i = true := known_add (n:=256) known_through7168 (Fast.knowns_of (by decide +kernel))
+theorem known_through7680 : ∀ i < 7680, known i = true := known_add (n:=256) known_through7424 (Fast.knowns_of (by decide +kernel))
+theorem known_through7936 : ∀ i < 7936, known i = true := known_add (n:=256) known_through7680 (Fast.knowns_of (by decide +kernel))
+theorem known_through8192 : ∀ i < 8192, known i = true := known_add (n:=256) known_through7936 (Fast.knowns_of (by decide +kernel))
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureCheckKnown08_F -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem known_through8448 : ∀ i < 8448, known i = true := known_add (n:=256) known_through8192 (Fast.knowns_of (by decide +kernel))
+theorem known_through8704 : ∀ i < 8704, known i = true := known_add (n:=256) known_through8448 (Fast.knowns_of (by decide +kernel))
+theorem known_through8960 : ∀ i < 8960, known i = true := known_add (n:=256) known_through8704 (Fast.knowns_of (by decide +kernel))
+theorem known_through9216 : ∀ i < 9216, known i = true := known_add (n:=256) known_through8960 (Fast.knowns_of (by decide +kernel))
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureCheckKnown09_F -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem known_through9472 : ∀ i < 9472, known i = true := known_add (n:=256) known_through9216 (Fast.knowns_of (by decide +kernel))
+theorem known_through9728 : ∀ i < 9728, known i = true := known_add (n:=256) known_through9472 (Fast.knowns_of (by decide +kernel))
+theorem known_through9984 : ∀ i < 9984, known i = true := known_add (n:=256) known_through9728 (Fast.knowns_of (by decide +kernel))
+theorem known_through10240 : ∀ i < 10240, known i = true := known_add (n:=256) known_through9984 (Fast.knowns_of (by decide +kernel))
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureCheckKnown10_F -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem known_through10496 : ∀ i < 10496, known i = true := known_add (n:=256) known_through10240 (Fast.knowns_of (by decide +kernel))
+theorem known_through10752 : ∀ i < 10752, known i = true := known_add (n:=256) known_through10496 (Fast.knowns_of (by decide +kernel))
+theorem known_through11008 : ∀ i < 11008, known i = true := known_add (n:=256) known_through10752 (Fast.knowns_of (by decide +kernel))
+theorem known_through11264 : ∀ i < 11264, known i = true := known_add (n:=256) known_through11008 (Fast.knowns_of (by decide +kernel))
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureCheckKnown11_F -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem known_through11520 : ∀ i < 11520, known i = true := known_add (n:=256) known_through11264 (Fast.knowns_of (by decide +kernel))
+theorem known_through11776 : ∀ i < 11776, known i = true := known_add (n:=256) known_through11520 (Fast.knowns_of (by decide +kernel))
+theorem known_through11963 : ∀ i < 11963, known i = true := known_add (n:=187) known_through11776 (Fast.knowns_of (by decide +kernel))
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale50 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_50 : sold 50 := ⟨0x6db6db4da6d369b4d96cb65b2d96c361b0d86c35daed76bb5dacd66b359acd56ab55aad56a351a8d46a34da6d369b4da4d269349a4d168b45a2d168341a0d06833d9ecf67b3d9cce673399ccd66b359acd6633198cc6632d96cb65b2d94ca6532994c964b2592c96432190c86431d8ec763b1d8cc6633198cc562b158ac56231188c46230d86c361b0d84c26130984c160b0582c16030180c0602fd7ebf5fafd7cbe5f2f97cbd5eaf57abd5e2f178bc5e2ed76bb5daed74ba5d2e974b95cae572b95c2e170b85c2dd6eb75badd6cb65b2d96cb55aad56ab559ac15eaf572b95cae56ab55aad562b158ac55aad56ab552a954aa54aa552a9542a150a753a9d4ea6532994ca552a954aa45229146a351a8d44a251285409f4fa7d3c9e4f2753a9d4ea71389c4d26530984c25d2e974b2592c954aa55289348a411e8f47a391c8e46a351a8c46231168b43a190a8542211088341a09048240a050080401fcf2783c1dcee763b1d4ea753a1d0e673391c8e471389b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c359a4d06732990c6623017cbc5c2d968b0572b150a6522813c9c4c259289047229108641200fc7a3c1d8e470371a8d06631180bc5a2c158a85027130904622108803c1d0e06c34180b8582a1409848220f07034180b050241007030140804018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale51 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_51 : sold 51 := ⟨0x6e36db6db6d369b4da6d365b2d96cb65b0d86c361b0d76bb5daed76b359acd66b355aad56ab55a8d46a351a8d369b4da6d369349a4d269345a2d168b45a0d068341a0cf67b3d9ecf673399cce673359acd66b3598cc6633198cb65b2d96cb6532994ca6532592c964b2590c86432190c763b1d8ec7633198cc6633158ac562b1588c46231188c361b0d86c36130984c26130582c160b0580c06030180bf5fafd7ebf5f2f97cbe5f2f57abd5eaf578bc5e2f178bb5daed76bb5d2e974ba5d2e572b95cae570b85c2e170b75badd6eb75b2d966b258ac562b0582c15eaf57abd5cae572b95aad56ab558ac562b156ab55aad54aa552a952a954aa550a85429d4ea753a994ca6532954aa552a9148a25128542a150a8140a04fa7d3e9e4f271369b4da69349a4ca6532984c2612e974a24d269249249229148a41209047a3d1e8e45a251288442210e87432190c8542a11088441a04fa7c3e1ecf67a3d1e4f2793c1e0ee773b1d8ec75379b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b0d66a3419ccc6431988c05f2e970b6592c158aa53291449e4e2612c9248231148842208fc7c3c1d8e870371a8d06431180b85a2b150a44e261288c44210f8783a1b0d06430160a85026110803c1c0d0602c1208038180a04018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale52 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_52 : sold 52 := ⟨0x6e36db6db6d369b4da6d365b2d96cb65b0d86c361b0d76bb5daed76b359acd66b355aad56ab55a8d46a351a8d369b4da6d369349a4d269345a2d168b45a0d068341a0cf67b3d9ecf673399cce673359acd66b3598cc6633198cb65b2d96cb6532994ca6532592c964b2590c86432190c763b1d8ec7633198cc6633158ac562b1588c46231188c361b0d86c36130984c26130582c160b0580c06030180bf5fafd7ebf5f2f97cbe5f2f57abd5eaf578bc5e2f178bb5daed76bb5d2e974ba5d2e572b95cae570b85c2e170b75badd6eb75b2d96cb65b2d162b0582c15eaf57abd5cae572b95aad56ab558ac562b156ab55aad54aa552a952a954aa550a85429d4ea753a994ca6532954aa552a9148a451a8d44a150a8140a04fa7d3e9e4f2793c9d4ea6d349a4ca6532984c2612e974ba592c9649249229148a41209047a3d1e8e472391a8d452210e87432190c8542a11088441a0d048241200f67a3d1e4f2793c1e0ee773b1d8ec753a9d0e873391b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4d86b351a0ce663218cc4602f978b85b2d160ae562a14ca25027934984a249208c4521908823f1f0f0763a1c0dc6a34198c4602f168b056291409c4a2411884401f0f070361a0c8602c150a04c2410078381a0c058281208038180a04018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale53 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_53 : sold 53 := ⟨0x6e36db6db6d369b4da6d365b2d96cb65b0d86c361b0d76bb5daed76b359acd66b355aad56ab55a8d46a351a8d369b4da6d369349a4d269345a2d168b45a0d068341a0cf67b3d9ecf673399cce673359acd66b3598cc6633198cb65b2d96cb6532994ca6532592c964b2590c86432190c763b1d8ec7633198cc6633158ac562b1588c46231188c361b0d86c36130984c26130582c160b0580c06030180bf5fafd7ebf5f2f97cbe5f2f57abd5eaf578bc5e2f178bb5daed76bb5d2e974ba5d2e572b95cae570b85c2e170b75badd6eb75b2d96cb65b2d56ab55a2c160af57abd5cae572b95aad56ab558ac562b156ab55aad54aa552a952a954aa550a85429d4ea753a994ca6532954aa552a9148a451a8d46a35128940a04fa7d3e9e4f2793c9d4ea75389c4d26532984c2612e974ba592c964aa552a9448a41209047a3d1e8e472391a8d46231188b442190c8542a11088441a0d0482412050281401fcf2793c1e0ee773b1d8ec753a9d0e873399cce472389b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c361b0d86c359a8d06733194c6623097cbc5d2d968b2572b154a6522893c9c4c259289047231108642200fc7c3c1d8e470371a8d06631180bc5c2c158a85027130944622108803c1d0e06c34180b8582a1409848220f07034180b050241007030140804018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale54 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_54 : sold 54 := ⟨0x6e371b6db6db6db6da6d369b4da6cb65b2d96cb61b0d86c361aed76bb5daed66b359acd66ab55aad56ab51a8d46a351a6d369b4da6d269349a4d268b45a2d168b41a0d0683419ecf67b3d9ece673399cce66b359acd66b3198cc6633196cb65b2d96ca6532994ca64b2592c964b2190c8643218ec763b1d8ec6633198cc662b158ac562b1188c46231186c361b0d86c26130984c260b0582c160b0180c0603017ebf5fafd7ebe5f2f97cbe5eaf57abd5eaf178bc5e2f176bb5daed76ba5d2e974ba5cae572b95cae170b85c2e16eb75badd68b2592c562b1582c160b057abd5eaf572b95cae56ab55aad562b158ac55aad56ab552a954aa54aa552a8542a150a753a9d4ea6532994ca552a9548a35128944a150a8540a0502813e9f4fa71389b4da6d349a4d26532994ca6130984aa51269349a49249248a4520904823d1e8f45a29128944221108743a190c8642a150a8442204fa7c3e1f0f67b3d1e8f2793c9e0f0773b9d8ec76381bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcdc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b4d66a3499ccc6531988c05f2f170b6592c15caa54291449e4e2612c9448239148842208fc7c3d1d8e870371a8d06631180b85a2c150a44e261288c44210f8783a1b0d06430160a85026120803c1c0d0602c1208038180a04018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale55 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_55 : sold 55 := ⟨0x6e371b6db6db6db6da6d369b4da6cb65b2d96cb61b0d86c361aed76bb5daed66b359acd66ab55aad56ab51a8d46a351a6d369b4da6d269349a4d268b45a2d168b41a0d0683419ecf67b3d9ece673399cce66b359acd66b3198cc6633196cb65b2d96ca6532994ca64b2592c964b2190c8643218ec763b1d8ec6633198cc662b158ac562b1188c46231186c361b0d86c26130984c260b0582c160b0180c0603017ebf5fafd7ebe5f2f97cbe5eaf57abd5eaf178bc5e2f176bb5daed76ba5d2e974ba5cae572b95cae170b85c2e16eb75badd6eb65b2d162b1582c160b057abd5eaf572b95cae56ab55aad562b158ac55aad56ab552a954aa54aa552a8542a150a753a9d4ea6532994ca552a9548a45229144a150a8540a0502813e9f4fa793c9e4ea6d349a4d26532994ca6130984ba5d2e9649a49249248a4520904823d1e8f472391c8d45221108743a190c8642a150a844220d068341204f67b3d1e8f2793c9e0f0773b9d8ec763a9d4e874391b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6b351a4d0663298cc4612f978ba5b2d164ae562a14ca45027934984b249208c4522108823f1f0f4763a1c0dc6c34198c4602f168b056291409c4a2411888401f0f070361a0c8602c150a04c2411078381a0c058281208038180a04018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale56 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_56 : sold 56 := ⟨0x6e371b6db6db6db6da6d369b4da6cb65b2d96cb61b0d86c361aed76bb5daed66b359acd66ab55aad56ab51a8d46a351a6d369b4da6d269349a4d268b45a2d168b41a0d0683419ecf67b3d9ece673399cce66b359acd66b3198cc6633196cb65b2d96ca6532994ca64b2592c964b2190c8643218ec763b1d8ec6633198cc662b158ac562b1188c46231186c361b0d86c26130984c260b0582c160b0180c0603017ebf5fafd7ebe5f2f97cbe5eaf57abd5eaf178bc5e2f176bb5daed76ba5d2e974ba5cae572b95cae170b85c2e16eb75badd6eb65b2d96cb65a2c560b057abd5eaf572b95cae56ab55aad562b158ac55aad56ab552a954aa54aa552a8542a150a753a9d4ea6532994ca552a9548a45229146a351a8942a0502813e9f4fa793c9e4f2753a9d4da6932994ca6130984ba5d2e964b2592a944924520904823d1e8f472391c8d46a35188c4421d0c8642a150a844220d068341209028140a00f4793c9e0f0773b9d8ec763a9d4e874399cce672391b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d369b4da6d359a8d26833194c86230980bc5d2e168b2582b154a8522893c9c4d259289247231148642200fc7c3c1d8e870371b0d06632180bc5c2c158a85027130944622108803c1d0e06c34180b8582a1409848220f07034180b050241007030140804018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale57 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_57 : sold 57 := ⟨0x6eb71b8dc6db6db6db6db69b4da6d369b2d96cb65b2d86c361b0d86bb5daed76bb59acd66b359aad56ab55aad46a351a8d469b4da6d369b49a4d269349a2d168b45a2d068341a0d067b3d9ecf67b399cce673399acd66b359acc6633198cc65b2d96cb65b2994ca6532992c964b2592c86432190c863b1d8ec763b198cc6633198ac562b158ac46231188c461b0d86c361b0984c26130982c160b0582c06030180c05fafd7ebf5faf97cbe5f2f97abd5eaf57abc5e2f178bc5daed76bb5dae974ba5d2e972b95cae572b85c2e170b85badd68b3592c964b158ac560b0582c15eaf57abd5cae572b95aad56ab558ac562b156ab55aad54aa552a952a954aa150a85429d4ea753a994ca6532954aa351a8944a25128542a150281409f4fa75389c4e26d369b4d26934994ca6530984aa51289349a4d249249245229148241208f46229148944a25108843a1d0e86432150a8542208fc7d3e9f0f87b3d9e8f47a3c9e4f0783b9dcee76381bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcdc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b4d86a349a0cc6532188c25f2f170b65a2c15caa5429144a04e2692c9448239148842209007c3d1d8e870371b0d06631180b85a2c150a44e261288c44210f8783a1c0d06430160a85026120803c1c0d0602c1208038180a04018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale58 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_58 : sold 58 := ⟨0x6eb71b8dc6db6db6db6db69b4da6d369b2d96cb65b2d86c361b0d86bb5daed76bb59acd66b359aad56ab55aad46a351a8d469b4da6d369b49a4d269349a2d168b45a2d068341a0d067b3d9ecf67b399cce673399acd66b359acc6633198cc65b2d96cb65b2994ca6532992c964b2592c86432190c863b1d8ec763b198cc6633198ac562b158ac46231188c461b0d86c361b0984c26130982c160b0582c06030180c05fafd7ebf5faf97cbe5f2f97abd5eaf57abc5e2f178bc5daed76bb5dae974ba5d2e972b95cae572b85c2e170b85badd6eb75bad564b158ac560b0582c15eaf57abd5cae572b95aad56ab558ac562b156ab55aad54aa552a952a954aa150a85429d4ea753a994ca6532954aa55229146a25128542a150281409f4fa7d3e9e4f271369b4d26934994ca6530984c25d2e9749a4d249249245229148241208f47a3d1c8e45a25108843a1d0e86432150a8542211068341a04f87b3d9e8f47a3c9e4f0783b9dcee763b1d4ea74399bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8da6c359a4d06732990c46130178ba5c2d164ae562a94ca45027938984b249208e4522108823f1f0f4763a1c0dc6c34198c8602f168b056291409c4a2411888401f0f070361a0c8602c150a04c2411078381a0c058281208038180a04018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale59 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_59 : sold 59 := ⟨0x6eb71b8dc6db6db6db6db69b4da6d369b2d96cb65b2d86c361b0d86bb5daed76bb59acd66b359aad56ab55aad46a351a8d469b4da6d369b49a4d269349a2d168b45a2d068341a0d067b3d9ecf67b399cce673399acd66b359acc6633198cc65b2d96cb65b2994ca6532992c964b2592c86432190c863b1d8ec763b198cc6633198ac562b158ac46231188c461b0d86c361b0984c26130982c160b0582c06030180c05fafd7ebf5faf97cbe5f2f97abd5eaf57abc5e2f178bc5daed76bb5dae974ba5d2e972b95cae572b85c2e170b85badd6eb75bad96cb65aac562b0582c15eaf57abd5cae572b95aad56ab558ac562b156ab55aad54aa552a952a954aa150a85429d4ea753a994ca6532954aa55229148a451a8d42a150281409f4fa7d3e9e4f2793a9d4da6934994ca6530984c25d2e974b2592c9549245229148241208f47a3d1c8e46a351a8c44a1d0e86432150a8542211068341a09048240a00f47a3c9e4f0783b9dcee763b1d4ea743a1d0e673391bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6d361a8d26833994c86330980be5d2e16cb2582b954a852289409c4d261289247231148642208fc7c3c1d8e870371b0d06632180bc5c2c158a85227130944622108803c1d0e06c34190b8582a1409848221007034180b050241007030140804018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale60 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_60 : sold 60 := ⟨0x6eb75b8dc6e371b8db6db6db6db6d369b4da6d365b2d96cb65b0d86c361b0d76bb5daed76b359acd66b355aad56ab55a8d46a351a8d369b4da6d369349a4d269345a2d168b45a0d068341a0cf67b3d9ecf673399cce673359acd66b3598cc6633198cb65b2d96cb6532994ca6532592c964b2590c86432190c763b1d8ec7633198cc6633158ac562b1588c46231188c361b0d86c36130984c26130582c160b0580c06030180bf5fafd7ebf5f2f97cbe5f2f57abd5eaf578bc5e2f178bb5daed76bb5d2e974ba5d2e572b95cae570b85c2e16ab359ac964b258ac562b1582c160b057abd5eaf572b95cae56ab55aad562b158ac55aad56ab552a954a954aa552a8542a150a753a9d4ea6532994aa451a8d46a25128942a150a8540a0502753a9c4e271369b4da69349a4d26532994b25528944a24d269349249229148a4120904622d148a44a2512884421d0e87432190c8542a08fc7d3e9f4f87c3d9ecf47a3d1e4f2783c1dcee77389c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e06f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379b4d86b349a0ce6532188c2602f174b65a2c15cac5429944a04e2692c9448239188843209007c3d1d8e870371b0d06631180bc5a2c150a450261288c44210f8783a1c0d06430160a85026120803c1c0d0602c1208038180a04018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale61 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_61 : sold 61 := ⟨0x6eb75b8dc6e371b8db6db6db6db6d369b4da6d365b2d96cb65b0d86c361b0d76bb5daed76b359acd66b355aad56ab55a8d46a351a8d369b4da6d369349a4d269345a2d168b45a0d068341a0cf67b3d9ecf673399cce673359acd66b3598cc6633198cb65b2d96cb6532994ca6532592c964b2590c86432190c763b1d8ec7633198cc6633158ac562b1588c46231188c361b0d86c36130984c26130582c160b0580c06030180bf5fafd7ebf5f2f97cbe5f2f57abd5eaf578bc5e2f178bb5daed76bb5d2e974ba5d2e572b95cae570b85c2e170b75bad564b258ac562b1582c160b057abd5eaf572b95cae56ab55aad562b158ac55aad56ab552a954a954aa552a8542a150a753a9d4ea6532994aa552a9546a25128942a150a8540a05027d3e9f4f271369b4da69349a4d26532994c26130974a24d269349249229148a41209047a3d1e8e45a2512884421d0e87432190c8542a11088441a08f87c3d9ecf47a3d1e4f2783c1dcee773b1d8ea75399c0e070381c0e070381c0e070381c0e070381c0e070381bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcdc6c359a8d06733190c6613017cba5c2d964b0562a94ca45127938984b251208e452210882401f0f4763a1c8dc6c34198c8602f170b0562a1409c4c2411888401f0f074361a0c8602c150a04c2411078381a0c058281208038180a04018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale62 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_62 : sold 62 := ⟨0x6eb75b8dc6e371b8db6db6db6db6d369b4da6d365b2d96cb65b0d86c361b0d76bb5daed76b359acd66b355aad56ab55a8d46a351a8d369b4da6d369349a4d269345a2d168b45a0d068341a0cf67b3d9ecf673399cce673359acd66b3598cc6633198cb65b2d96cb6532994ca6532592c964b2590c86432190c763b1d8ec7633198cc6633158ac562b1588c46231188c361b0d86c36130984c26130582c160b0580c06030180bf5fafd7ebf5f2f97cbe5f2f57abd5eaf578bc5e2f178bb5daed76bb5d2e974ba5d2e572b95cae570b85c2e170b75badd6eb75aac962b1582c160b057abd5eaf572b95cae56ab55aad562b158ac55aad56ab552a954a954aa552a8542a150a753a9d4ea6532994aa552a9548a45228d44a150a8540a05027d3e9f4fa793c9e4e26d349a4d26532994c26130974ba5d2c9549a49229148a41209047a3d1e8e472391a8d44a210e87432190c8542a11088441a0d048241204f67a3d1e4f2783c1dcee773b1d8ea753a1d0e873399bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcdc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6e371b8dc6d361acd46833998c86331180be5e2e16cb4582b954a853289409e4d261289248231148842208fc7c3d1d8e872371b0d46632180bc5c2d158a85227130944822108803e1d0e06c34190b8582a1409848221007034180b050241007030140804018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale63 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_63 : sold 63 := ⟨0x6f375badd6e371b8dc6e36db6db6db6db4da6d369b4d96cb65b2d96c361b0d86c35daed76bb5dacd66b359acd56ab55aad56a351a8d46a34da6d369b4da4d269349a4d168b45a2d168341a0d06833d9ecf67b3d9cce673399ccd66b359acd6633198cc6632d96cb65b2d94ca6532994c964b2592c96432190c86431d8ec763b1d8cc6633198cc562b158ac56231188c46230d86c361b0d84c26130984c160b0582c16030180c0602fd7ebf5fafd7cbe5f2f97cbd5eaf57abd5e2f178bc5e2ed76bb5daed74ba5d2e974b95cae572b95c2e16ab459acd66b2592c962b158ac560b0582c15eaf57abd5cae572b95aad56ab558ac562b156ab55aad54aa552a552a954aa150a85429d4ea753a994ca45228d46a351a8944a250a8542a0502793a9d4ea71389c4da6d369a4d26932994b2552a944a251269349a49249248a45229046a2d168a45229128944221108743a190c8642a0cfe7e3f1f4fa7c3e1ecf67b3d1e8f2793c1e0f077389c4e271389c4e271389c4e271389c4e271389c4e270381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070379b8da6b351a0ce663218cc2602f174b85a2c95cac5429944a04f269309449239188843209007c3d1e0e872371b0d06631180bc5a2c150a45026128904421100783a1c0d06430160a85026120803c1c0d0602c1208038180a04018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale64 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_64 : sold 64 := ⟨0x6f375badd6e371b8dc6e36db6db6db6db4da6d369b4d96cb65b2d96c361b0d86c35daed76bb5dacd66b359acd56ab55aad56a351a8d46a34da6d369b4da4d269349a4d168b45a2d168341a0d06833d9ecf67b3d9cce673399ccd66b359acd6633198cc6632d96cb65b2d94ca6532994c964b2592c96432190c86431d8ec763b1d8cc6633198cc562b158ac56231188c46230d86c361b0d84c26130984c160b0582c16030180c0602fd7ebf5fafd7cbe5f2f97cbd5eaf57abd5e2f178bc5e2ed76bb5daed74ba5d2e974b95cae572b95c2e170b85c2d966b2592c962b158ac560b0582c15eaf57abd5cae572b95aad56ab558ac562b156ab55aad54aa552a552a954aa150a85429d4ea753a994ca652a9548a351a8944a250a8542a050281409f4fa75389c4da6d369a4d26932994ca6130984a251269349a49249248a452290482411e8f46229128944221108743a190c8642a15088442208fa7c3e1ecf67b3d1e8f2793c1e0f0773b9d8ec753a1c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcdc6d359a8d26733194c6623017cbc5c2d964b0572a950a451279389a4b251208e462210c82401f0f4783a1c8dc6c35198c8602f170b0562a1409c4c2411888401f0f074361a0c8602c150a04c2411078381a0c058281208038180a04018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
+
+/- Source module: V14SavingPureSale65 -/
+@[expose] public section
+
+namespace Wits.Gaussian.V14.Saving.Hard.Price.Acc
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+theorem sold_65 : sold 65 := ⟨0x6f375badd6e371b8dc6e36db6db6db6db4da6d369b4d96cb65b2d96c361b0d86c35daed76bb5dacd66b359acd56ab55aad56a351a8d46a34da6d369b4da4d269349a4d168b45a2d168341a0d06833d9ecf67b3d9cce673399ccd66b359acd6633198cc6632d96cb65b2d94ca6532994c964b2592c96432190c86431d8ec763b1d8cc6633198cc562b158ac56231188c46230d86c361b0d84c26130984c160b0582c16030180c0602fd7ebf5fafd7cbe5f2f97cbd5eaf57abd5e2f178bc5e2ed76bb5daed74ba5d2e974b95cae572b95c2e170b85c2dd6eb75b2c964b158ac560b0582c15eaf57abd5cae572b95aad56ab558ac562b156ab55aad54aa552a552a954aa150a85429d4ea753a994ca652a954aa55229144a250a8542a050281409f4fa7d3c9e4e26d369a4d26932994ca6130984ba5d2e9649a49249248a452290482411e8f472391c8d45221108743a190c8642a1508844220d068341204f67b3d1e8f2793c1e0f0773b9d8ec753a9d4e874399c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381c0e070381bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6f379bcde6e369acd46933998ca6331184be5e2e96cb4592b958a853291409e4d2612c9248239148842209007c3d1d8e872371b0d46632188bc5c2d158a85227130944822108803e1d0e06c34190b8582a1409848221007034180b050241007030140804018080200,by decide +kernel⟩
+
+end Wits.Gaussian.V14.Saving.Hard.Price.Acc
+end
