@@ -60,6 +60,7 @@ certificate.
 | [WitsBenchmark/Final.lean](WitsBenchmark/Final.lean) | Theorem 6.1 in the notation of the library |
 | [WitsBenchmark/](WitsBenchmark) | The library of this part, 1,574 modules, which uses `Wits/` |
 | [Wits/](Wits) | The library of the first part |
+| [Bridge/Definitions.lean](Bridge/Definitions.lean) | The definitions of the first entry, which `WitsBenchmark/` uses |
 
 ## Checking the proofs
 

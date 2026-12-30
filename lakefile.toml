@@ -21,3 +21,8 @@ name = "BenchmarkChallenge"
 
 [[lean_lib]]
 name = "BenchmarkSolution"
+
+[[lean_lib]]
+name = "Bridge"
+globs = ["Bridge.+"]
+leanOptions = {linter.all = false}
