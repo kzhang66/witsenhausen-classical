@@ -70,7 +70,7 @@ lake exe cache get
 lake build
 ```
 
-The build takes about six core-hours, and up to 27 GiB of memory with 16 cores.
+The build takes about six core-hours, and up to 25 GiB of memory with 16 cores.
 
 ## Relation to the original formalization
 
