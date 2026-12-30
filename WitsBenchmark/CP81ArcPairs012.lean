@@ -66,13 +66,38 @@ elab "arcMass84" : term =>
 noncomputable def mass84 : Nat := arcMass84
 
 
+
+open Light.Packed in
+private theorem splitSeries (z n : Nat) (a b : List (Nat × Nat × List Pair))
+    (ha : series z n a = true) (hb : series z n b = true) :
+    series z n (a ++ b) = true := by
+  unfold series at *
+  simp only [BW.force_eq, Light.Mid.ts_eq] at ha hb ⊢
+  obtain ⟨hc,ha1⟩ := Light.Mid.cond_and ha
+  clear ha
+  have hb := (Light.Mid.cond_and hb).2
+  rw [hc]
+  change blocks _ _ (a ++ b) = true
+  clear hc
+  induction a with
+  | nil => exact hb
+  | cons u a ih =>
+    obtain ⟨hs,ht⟩ := Light.Mid.cond_and ha1
+    rw [List.cons_append]
+    change cond _ (blocks _ _ (a ++ b)) false = true
+    rw [hs]
+    exact ih ht
+
+private theorem raysPart0 : Light.Packed.series 7 7 [(2113,mass12,xs12),(2132,mass24,xs24)] = true := by decide +kernel
+private theorem raysPart1 : Light.Packed.series 7 7 [(2149,mass36,xs36),(3213,mass48,xs48),(3219,mass60,xs60)] = true := by decide +kernel
+private theorem raysPart2 : Light.Packed.series 7 7 [(3231,mass72,xs72),(3243,mass84,xs84)] = true := by decide +kernel
 theorem rays012 : Light.Packed.series 7 7 [(2113,mass12,xs12),
     (2132,mass24,xs24),
     (2149,mass36,xs36),
     (3213,mass48,xs48),
     (3219,mass60,xs60),
     (3231,mass72,xs72),
-    (3243,mass84,xs84)] = true := by decide +kernel
+    (3243,mass84,xs84)] = true := (splitSeries 7 7 [(2113,mass12,xs12),(2132,mass24,xs24)] [(2149,mass36,xs36),(3213,mass48,xs48),(3219,mass60,xs60),(3231,mass72,xs72),(3243,mass84,xs84)] raysPart0 (splitSeries 7 7 [(2149,mass36,xs36),(3213,mass48,xs48),(3219,mass60,xs60)] [(3231,mass72,xs72),(3243,mass84,xs84)] raysPart1 raysPart2))
 theorem pair12 : paired cooling H K 2113 xs12 = (mass12,true) := by
   rw [← pair_light]; exact Light.Packed.series_ok rays012 _ (.head _)
 theorem pair24 : paired cooling H K 2132 xs24 = (mass24,true) := by

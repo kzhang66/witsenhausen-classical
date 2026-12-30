@@ -58,7 +58,7 @@ certificate.
 | [BenchmarkSolution.lean](BenchmarkSolution.lean) | The same statements with their proofs |
 | [WitsBenchmark/Statements.lean](WitsBenchmark/Statements.lean) | Proofs of these statements from the theorems of the library |
 | [WitsBenchmark/Final.lean](WitsBenchmark/Final.lean) | Theorem 6.1 in the notation of the library |
-| [WitsBenchmark/](WitsBenchmark) | The library of this part, 1,569 modules, which uses `Wits/` |
+| [WitsBenchmark/](WitsBenchmark) | The library of this part, 1,574 modules, which uses `Wits/` |
 | [Wits/](Wits) | The library of the first part |
 
 ## Checking the proofs

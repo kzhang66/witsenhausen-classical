@@ -28,8 +28,8 @@ elab "inline% " "[" ids:ident,* "] " t:term : term <= ty => do
   let e ← inlE ns (← instantiateMVars e)
   return ShareCommon.shareCommon' e
 /-- a large number in pieces; its decimal form is slow to print -/
-meta partial def pieces (n : Nat) : Expr := if n.log2 < 16384 then mkRawNatLit n else
-  let k := n.log2/1024/2*1024
+meta partial def pieces (n : Nat) : Expr := if n.log2 < 4096 then mkRawNatLit n else
+  let k := (n.log2+128)/256*128
   mkApp2 (mkConst ``Nat.add) (pieces (n % 2^k)) (mkApp2 (mkConst ``Nat.shiftLeft) (pieces (n >>> k)) (mkRawNatLit k))
 meta partial def norE (env : Environment) (e : Expr) : MetaM Expr := do
   let e ← ofExceptKernelException (Lean.Kernel.whnf env {} e)
